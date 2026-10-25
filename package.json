@@ -7,7 +7,9 @@
   "start": "node server.js",
   "dev": "nodemon server.js",
   "ingest": "node scripts/ingest.js",
-  "lint": "eslint ."
+  "lint": "eslint .",
+  "fetch:confs": "node scripts/fetch-confs.js",
+  "fetch:live": "node scripts/fetch-live.js"
 },
   "keywords": [],
   "author": "",

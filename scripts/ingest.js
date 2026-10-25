@@ -26,6 +26,11 @@ const SOURCES = [
       link: r.link, tags: r.topics,
     }),
   },
+    {
+    name: 'curated',
+    file: 'curated.json',
+    map: (r) => r, // already in our format
+  },
 ];
 
 // Duplicate key: title (letters and numbers only, lowercase) + deadline
@@ -58,7 +63,15 @@ async function runIngest() {
           title: o.title.trim(),
           type: o.type,
           organizer: o.organizer,
-          description: '',
+          description: o.description || '',
+          image: o.image || '',
+          eligibility: o.eligibility || '',
+          ageMin: o.ageMin || null,
+          ageMax: o.ageMax || null,
+          countries: o.countries || ['India'],
+          benefits: o.benefits || '',
+          howToApply: o.howToApply || '',
+          selection: o.selection || 'open',
           mode: MODES.includes(o.mode) ? o.mode : 'online',
           cost: o.cost,
           deadline: o.deadline || null,

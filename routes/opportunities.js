@@ -102,8 +102,8 @@ router.get('/:id', async (req, res, next) => {
 // Student submissions are "pending", admin submissions are "approved"
 router.post('/', authenticate, async (req, res, next) => {
   try {
-    const { title, type, organizer, description, mode, cost, deadline, link, tags } = req.body;
-
+const { title, type, organizer, description, mode, cost, deadline, link, tags,
+  image, eligibility, ageMin, ageMax, countries, benefits, howToApply, selection } = req.body;
     // Validation
     if (!title || !type || !organizer) {
       return res.status(400).json({ error: 'title, type and organizer are required' });
@@ -132,6 +132,14 @@ router.post('/', authenticate, async (req, res, next) => {
       deadline: deadline || null,
       link: link ? clean(link) : '',
       tags: Array.isArray(tags) ? tags.map((t) => clean(t).toLowerCase()) : [],
+            image: image ? clean(image) : '',
+      eligibility: eligibility ? clean(eligibility) : '',
+      ageMin: Number(ageMin) || null,
+      ageMax: Number(ageMax) || null,
+      countries: Array.isArray(countries) ? countries.map((c) => clean(c)) : ['India'],
+      benefits: benefits ? clean(benefits) : '',
+      howToApply: howToApply ? clean(howToApply) : '',
+      selection: ['open', 'merit-based', 'application-based'].includes(selection) ? selection : 'open',
       status: req.user.role === 'admin' ? 'approved' : 'pending',
       submittedBy: req.user.id,
       source: 'manual',

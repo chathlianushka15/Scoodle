@@ -29,17 +29,25 @@ function renderNav() {
   const user = getUser();
   const links = [
     '<a href="/index.html">Explore</a>',
+    '<a href="/category.html?type=conference">Browse</a>',
     '<a href="/tracker.html">My Tracker</a>',
     '<a href="/submit.html">Submit</a>',
   ];
-    if (user) links.splice(2, 0, '<a href="/interests.html">Interests</a>');
+  if (user) links.splice(2, 0, '<a href="/interests.html">Interests</a>');
   if (user && user.role === 'admin') links.push('<a href="/admin.html">Admin</a>');
   links.push(
     user
       ? `<span>Hi, ${esc(user.name)}</span><button class="btn ghost" onclick="logout()">Logout</button>`
       : '<a class="btn" href="/login.html">Login</a>'
   );
+
+  // Logo image on the LEFT, then the name. If the image is missing it hides itself.
+  const logo =
+    '<a class="logo" href="/index.html">' +
+    '<span class="sticker"><img src="/stickers/logo.png" width="38" height="38" alt="" onerror="this.parentNode.remove()" /></span>' +
+    '<span>scoodle</span></a>';
+
   document.getElementById('nav').innerHTML =
-    `<div class="container"><nav><a class="logo" href="/index.html">scoodle</a><div class="links">${links.join('')}</div></nav></div>`;
+    `<div class="container"><nav>${logo}<div class="links">${links.join('')}</div></nav></div>`;
 }
 renderNav();
