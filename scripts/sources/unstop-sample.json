@@ -1,0 +1,8 @@
+[
+  { "name": "National AI Hackathon 2026", "category": "hackathon", "host": "Unstop Labs", "last_date": "2026-11-20", "fee": "Free", "url": "https://example.com/ai-hack", "skills": ["AI", "coding"] },
+  { "name": "Case Study Challenge", "category": "competition", "host": "Deloitte", "last_date": "2026-10-29", "fee": "Free", "url": "https://example.com/case-study", "skills": ["Business", "Consulting"] },
+  { "name": "UI/UX Design Sprint", "category": "competition", "host": "DesignHub", "last_date": "2026-11-12", "fee": "Rs 300", "url": "https://example.com/uiux", "skills": ["Design"] },
+  { "name": "Women in Tech Scholarship", "category": "scholarship", "host": "TechBridge Foundation", "last_date": "2026-12-05", "fee": "Free", "url": "https://example.com/wit", "skills": ["Technology", "Careers"] },
+  { "name": "Startup Pitch Fest", "category": "competition", "host": "E-Cell IIT", "last_date": "2026-11-25", "fee": "Rs 500", "url": "https://example.com/pitch", "skills": ["Startups", "Business"] },
+  { "name": "Cybersecurity Bootcamp Webinar", "category": "webinar", "host": "CyberSafe India", "last_date": "2026-10-31", "fee": "Free", "url": "https://example.com/cyber", "skills": ["Cybersecurity"] }
+]

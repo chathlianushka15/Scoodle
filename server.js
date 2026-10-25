@@ -14,7 +14,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', app: 'Scoodle' }));
-
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/opportunities', require('./routes/opportunities'));
+app.use('/api/applications', require('./routes/applications'));
+app.use('/api/feed', require('./routes/feed'));
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 app.use(errorHandler);
 

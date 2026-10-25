@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": 1792918881075,
+    "name": "Test",
+    "email": "test@x.com",
+    "password": "$2b$10$xunpRjpm9iWMd.rjRTx/GesWYknXTvxT3pzjzCngdatOFWpSlXgR6",
+    "role": "admin",
+    "interests": [
+      "business",
+      "careers"
+    ],
+    "createdAt": "2026-10-25T09:01:21.075Z"
+  }
+]

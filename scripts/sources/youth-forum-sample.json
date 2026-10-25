@@ -1,0 +1,8 @@
+[
+  { "title": "Deloitte Youth Leadership Conference", "kind": "conference", "organiser": "Deloitte", "deadline": "2026-11-30", "price": "Free", "mode": "offline", "link": "https://example.com/dlc", "topics": ["Business", "Careers"] },
+  { "title": "Case Study Challenge", "kind": "competition", "organiser": "Deloitte", "deadline": "2026-10-29", "price": "Free", "mode": "online", "link": "https://example.com/case-study", "topics": ["Consulting"] },
+  { "title": "Free Webinar: Resume Building", "kind": "webinar", "organiser": "Youth Opportunity Forum", "deadline": "2026-11-05", "price": "Free", "mode": "online", "link": "https://example.com/resume", "topics": ["Careers"] },
+  { "title": "MyGov Innovation Challenge", "kind": "government", "organiser": "MyGov India", "deadline": "2026-12-15", "price": "Free", "mode": "online", "link": "https://example.com/mygov", "topics": ["Social Impact", "Technology"] },
+  { "title": "Startup Seed Funding Grant", "kind": "funding", "organiser": "Startup India", "deadline": "2026-12-20", "price": "Free", "mode": "online", "link": "https://example.com/seed", "topics": ["Startups", "Finance"] },
+  { "title": "Global Youth Climate Summit", "kind": "conference", "organiser": "UN Youth", "deadline": "2026-11-18", "price": "Free", "mode": "hybrid", "link": "https://example.com/climate", "topics": ["Environment", "Social Impact"] }
+]

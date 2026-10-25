@@ -1,1 +1,226 @@
-[]
+[
+  {
+    "id": 1792919348832,
+    "title": "Deloitte Youth Conference",
+    "type": "conference",
+    "organizer": "Deloitte",
+    "description": "",
+    "mode": "online",
+    "cost": "free",
+    "deadline": "2026-11-30",
+    "link": "",
+    "tags": [
+      "business",
+      "careers"
+    ],
+    "status": "approved",
+    "submittedBy": 1792918881075,
+    "source": "manual",
+    "createdAt": "2026-10-25T09:09:08.832Z"
+  },
+  {
+    "id": 1792921153676,
+    "title": "Deloitte Youth Leadership Conference",
+    "type": "conference",
+    "organizer": "Deloitte",
+    "description": "",
+    "mode": "offline",
+    "cost": "free",
+    "deadline": "2026-11-30",
+    "link": "https://example.com/dlc",
+    "tags": [
+      "business",
+      "careers"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "youth-forum-sample",
+    "createdAt": "2026-10-25T09:39:13.676Z"
+  },
+  {
+    "id": 1792921153678,
+    "title": "Case Study Challenge",
+    "type": "competition",
+    "organizer": "Deloitte",
+    "description": "",
+    "mode": "online",
+    "cost": "free",
+    "deadline": "2026-10-29",
+    "link": "https://example.com/case-study",
+    "tags": [
+      "consulting"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "youth-forum-sample",
+    "createdAt": "2026-10-25T09:39:13.677Z"
+  },
+  {
+    "id": 1792921153679,
+    "title": "Free Webinar: Resume Building",
+    "type": "webinar",
+    "organizer": "Youth Opportunity Forum",
+    "description": "",
+    "mode": "online",
+    "cost": "free",
+    "deadline": "2026-11-05",
+    "link": "https://example.com/resume",
+    "tags": [
+      "careers"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "youth-forum-sample",
+    "createdAt": "2026-10-25T09:39:13.677Z"
+  },
+  {
+    "id": 1792921153680,
+    "title": "MyGov Innovation Challenge",
+    "type": "government",
+    "organizer": "MyGov India",
+    "description": "",
+    "mode": "online",
+    "cost": "free",
+    "deadline": "2026-12-15",
+    "link": "https://example.com/mygov",
+    "tags": [
+      "social impact",
+      "technology"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "youth-forum-sample",
+    "createdAt": "2026-10-25T09:39:13.677Z"
+  },
+  {
+    "id": 1792921153681,
+    "title": "Startup Seed Funding Grant",
+    "type": "funding",
+    "organizer": "Startup India",
+    "description": "",
+    "mode": "online",
+    "cost": "free",
+    "deadline": "2026-12-20",
+    "link": "https://example.com/seed",
+    "tags": [
+      "startups",
+      "finance"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "youth-forum-sample",
+    "createdAt": "2026-10-25T09:39:13.677Z"
+  },
+  {
+    "id": 1792921153682,
+    "title": "Global Youth Climate Summit",
+    "type": "conference",
+    "organizer": "UN Youth",
+    "description": "",
+    "mode": "hybrid",
+    "cost": "free",
+    "deadline": "2026-11-18",
+    "link": "https://example.com/climate",
+    "tags": [
+      "environment",
+      "social impact"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "youth-forum-sample",
+    "createdAt": "2026-10-25T09:39:13.677Z"
+  },
+  {
+    "id": 1792921168523,
+    "title": "National AI Hackathon 2026",
+    "type": "hackathon",
+    "organizer": "Unstop Labs",
+    "description": "",
+    "mode": "online",
+    "cost": "free",
+    "deadline": "2026-11-20",
+    "link": "https://example.com/ai-hack",
+    "tags": [
+      "ai",
+      "coding"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "unstop-sample",
+    "createdAt": "2026-10-25T09:39:28.523Z"
+  },
+  {
+    "id": 1792921168525,
+    "title": "UI/UX Design Sprint",
+    "type": "competition",
+    "organizer": "DesignHub",
+    "description": "",
+    "mode": "online",
+    "cost": "paid",
+    "deadline": "2026-11-12",
+    "link": "https://example.com/uiux",
+    "tags": [
+      "design"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "unstop-sample",
+    "createdAt": "2026-10-25T09:39:28.524Z"
+  },
+  {
+    "id": 1792921168526,
+    "title": "Women in Tech Scholarship",
+    "type": "scholarship",
+    "organizer": "TechBridge Foundation",
+    "description": "",
+    "mode": "online",
+    "cost": "free",
+    "deadline": "2026-12-05",
+    "link": "https://example.com/wit",
+    "tags": [
+      "technology",
+      "careers"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "unstop-sample",
+    "createdAt": "2026-10-25T09:39:28.524Z"
+  },
+  {
+    "id": 1792921168527,
+    "title": "Startup Pitch Fest",
+    "type": "competition",
+    "organizer": "E-Cell IIT",
+    "description": "",
+    "mode": "online",
+    "cost": "paid",
+    "deadline": "2026-11-25",
+    "link": "https://example.com/pitch",
+    "tags": [
+      "startups",
+      "business"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "unstop-sample",
+    "createdAt": "2026-10-25T09:39:28.524Z"
+  },
+  {
+    "id": 1792921168528,
+    "title": "Cybersecurity Bootcamp Webinar",
+    "type": "webinar",
+    "organizer": "CyberSafe India",
+    "description": "",
+    "mode": "online",
+    "cost": "free",
+    "deadline": "2026-10-31",
+    "link": "https://example.com/cyber",
+    "tags": [
+      "cybersecurity"
+    ],
+    "status": "approved",
+    "submittedBy": null,
+    "source": "unstop-sample",
+    "createdAt": "2026-10-25T09:39:28.524Z"
+  }
+]
