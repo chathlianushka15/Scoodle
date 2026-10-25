@@ -6,7 +6,8 @@
   "scripts": {
   "start": "node server.js",
   "dev": "nodemon server.js",
-  "ingest": "node scripts/ingest.js"
+  "ingest": "node scripts/ingest.js",
+  "lint": "eslint ."
 },
   "keywords": [],
   "author": "",

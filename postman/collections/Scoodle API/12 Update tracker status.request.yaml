@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/applications/{{recordId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"status":"applied"}'
+order: 12000

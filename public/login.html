@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | Scoodle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="container">
+    <div class="auth-box">
+      <div class="auth-bar">● ● ●&nbsp;&nbsp; scoodle.com/account</div>
+      <div class="auth-body">
+        <div class="tabs">
+          <button class="tab active" id="tabLogin" type="button">Login</button>
+          <button class="tab" id="tabRegister" type="button">Register</button>
+        </div>
+
+        <h1 id="authTitle">Welcome back</h1>
+        <p class="muted" id="authSub">Log in to save and track opportunities.</p>
+
+        <form id="authForm">
+          <input id="name" type="text" placeholder="Your name" style="display:none" />
+          <input id="email" type="email" placeholder="Email" required />
+          <input id="password" type="password" placeholder="Password (min 6 characters)" required />
+          <button class="btn" id="submitBtn" type="submit">Login</button>
+        </form>
+
+        <div class="auth-error" id="error"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

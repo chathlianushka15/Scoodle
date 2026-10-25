@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/api/opportunities?q=deloitte"
+method: GET
+queryParams:
+  q: deloitte
+order: 5000

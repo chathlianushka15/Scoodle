@@ -1,7 +1,7 @@
 const express = require('express');
 const db = require('../utils/db');
 const { authenticate, requireAdmin } = require('../middleware/auth');
-
+const upload = require('../middleware/upload');
 const router = express.Router();
 
 const TYPES = ['hackathon', 'competition', 'webinar', 'conference', 'government', 'funding', 'scholarship'];
@@ -177,5 +177,20 @@ router.delete('/:id', authenticate, requireAdmin, async (req, res, next) => {
     next(err);
   }
 });
+// POST /api/opportunities/:id/poster  (admin only): upload a poster image
+router.post('/:id/poster', authenticate, requireAdmin, upload.single('poster'), async (req, res, next) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: 'Attach an image in the "poster" field' });
 
+    const list = await db.read('opportunities');
+    const item = list.find((o) => o.id === Number(req.params.id));
+    if (!item) return res.status(404).json({ error: 'Opportunity not found' });
+
+    item.poster = `/uploads/${req.file.filename}`;
+    await db.write('opportunities', list);
+    res.json(item);
+  } catch (err) {
+    next(err);
+  }
+});
 module.exports = router;

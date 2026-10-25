@@ -6,5 +6,37 @@
     "status": "applied",
     "createdAt": "2026-10-25T09:13:16.385Z",
     "updatedAt": "2026-10-25T09:24:35.226Z"
+  },
+  {
+    "id": 1792924337603,
+    "userId": 1792924200032,
+    "opportunityId": 1792921153678,
+    "status": "saved",
+    "createdAt": "2026-10-25T10:32:17.603Z",
+    "updatedAt": "2026-10-25T10:32:17.603Z"
+  },
+  {
+    "id": 1792924338796,
+    "userId": 1792924200032,
+    "opportunityId": 1792921168528,
+    "status": "saved",
+    "createdAt": "2026-10-25T10:32:18.796Z",
+    "updatedAt": "2026-10-25T10:32:18.796Z"
+  },
+  {
+    "id": 1792924340056,
+    "userId": 1792924200032,
+    "opportunityId": 1792921153679,
+    "status": "saved",
+    "createdAt": "2026-10-25T10:32:20.056Z",
+    "updatedAt": "2026-10-25T10:32:20.056Z"
+  },
+  {
+    "id": 1792924342788,
+    "userId": 1792924200032,
+    "opportunityId": 1792921168523,
+    "status": "saved",
+    "createdAt": "2026-10-25T10:32:22.788Z",
+    "updatedAt": "2026-10-25T10:32:22.788Z"
   }
 ]

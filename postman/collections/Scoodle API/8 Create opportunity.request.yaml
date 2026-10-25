@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/opportunities"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"title":"Postman Test Hackathon","type":"hackathon","organizer":"Scoodle","cost":"free","deadline":"2026-12-31","tags":["coding"]}'
+order: 8000

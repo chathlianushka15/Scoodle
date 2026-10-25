@@ -1,0 +1,13 @@
+$kind: collection
+description: ""
+variables:
+  baseUrl: http://localhost:3000
+  token: ""
+  oppId: ""
+  recordId: ""
+auth:
+  - id: 7681164e-6825-4e61-a1ad-2bde732cea52
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

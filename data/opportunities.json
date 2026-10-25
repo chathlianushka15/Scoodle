@@ -53,7 +53,8 @@
     "status": "approved",
     "submittedBy": null,
     "source": "youth-forum-sample",
-    "createdAt": "2026-10-25T09:39:13.677Z"
+    "createdAt": "2026-10-25T09:39:13.677Z",
+    "poster": "/uploads/1792921779556-640196.jpg"
   },
   {
     "id": 1792921153679,
@@ -222,5 +223,23 @@
     "submittedBy": null,
     "source": "unstop-sample",
     "createdAt": "2026-10-25T09:39:28.524Z"
+  },
+  {
+    "id": 1792924635260,
+    "title": "asdf",
+    "type": "hackathon",
+    "organizer": "asd",
+    "description": "asdfgh",
+    "mode": "online",
+    "cost": "free",
+    "deadline": "2026-11-26",
+    "link": "https://sdfgh.com",
+    "tags": [
+      "asdfvg"
+    ],
+    "status": "approved",
+    "submittedBy": 1792921346354,
+    "source": "manual",
+    "createdAt": "2026-10-25T10:37:15.260Z"
   }
 ]

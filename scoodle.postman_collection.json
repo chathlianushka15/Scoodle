@@ -1,0 +1,32 @@
+{
+  "info": {
+    "name": "Scoodle API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "oppId", "value": "" },
+    { "key": "recordId", "value": "" }
+  ],
+  "item": [
+    { "name": "1 Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/auth/register", "body": { "mode": "raw", "raw": "{\"name\":\"Demo\",\"email\":\"demo@x.com\",\"password\":\"123456\"}" } } },
+    { "name": "2 Login (saves token)", "event": [{ "listen": "test", "script": { "exec": ["pm.collectionVariables.set('token', pm.response.json().token);"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/auth/login", "body": { "mode": "raw", "raw": "{\"email\":\"test@x.com\",\"password\":\"123456\"}" } } },
+    { "name": "3 Me (protected)", "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" } },
+    { "name": "4 List opportunities (filters)", "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json().results; if (r && r.length) pm.collectionVariables.set('oppId', r[0].id);"] } }], "request": { "method": "GET", "url": "{{baseUrl}}/api/opportunities?type=conference&cost=free&page=1&limit=5" } },
+    { "name": "5 Search", "request": { "method": "GET", "url": "{{baseUrl}}/api/opportunities?q=deloitte" } },
+    { "name": "6 Closing soon", "request": { "method": "GET", "url": "{{baseUrl}}/api/opportunities/closing-soon" } },
+    { "name": "7 Get one", "request": { "method": "GET", "url": "{{baseUrl}}/api/opportunities/{{oppId}}" } },
+    { "name": "8 Create opportunity", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/opportunities", "body": { "mode": "raw", "raw": "{\"title\":\"Postman Test Hackathon\",\"type\":\"hackathon\",\"organizer\":\"Scoodle\",\"cost\":\"free\",\"deadline\":\"2026-12-31\",\"tags\":[\"coding\"]}" } } },
+    { "name": "9 Pending (admin)", "request": { "method": "GET", "url": "{{baseUrl}}/api/opportunities/pending" } },
+    { "name": "10 Save to tracker", "event": [{ "listen": "test", "script": { "exec": ["const j = pm.response.json(); if (j.id) pm.collectionVariables.set('recordId', j.id);"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/applications", "body": { "mode": "raw", "raw": "{\"opportunityId\":{{oppId}}}" } } },
+    { "name": "11 My tracker", "request": { "method": "GET", "url": "{{baseUrl}}/api/applications/me" } },
+    { "name": "12 Update tracker status", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/applications/{{recordId}}", "body": { "mode": "raw", "raw": "{\"status\":\"applied\"}" } } },
+    { "name": "13 Set interests", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/feed/interests", "body": { "mode": "raw", "raw": "{\"interests\":[\"business\",\"careers\"]}" } } },
+    { "name": "14 For You feed", "request": { "method": "GET", "url": "{{baseUrl}}/api/feed" } },
+    { "name": "15 Tags", "request": { "method": "GET", "url": "{{baseUrl}}/api/feed/tags" } },
+    { "name": "16 Admin stats", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/stats" } },
+    { "name": "17 Admin run ingestion", "request": { "method": "POST", "url": "{{baseUrl}}/api/admin/ingest" } }
+  ]
+}

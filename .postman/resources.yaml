@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: af2d2cd9-435f-436e-8c87-054cb846a299
+
+cloudResources:
+  collections:
+    ../postman/collections/Scoodle API: 248e814c-5dab-49ae-b4d1-0f8fb30c01f0
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

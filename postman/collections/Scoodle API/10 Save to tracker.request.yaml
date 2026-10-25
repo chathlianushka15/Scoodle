@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/applications"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"opportunityId":{{oppId}}}'
+scripts:
+  - type: afterResponse
+    code: const j = pm.response.json(); if (j.id) pm.collectionVariables.set('recordId', j.id);
+    language: text/javascript
+order: 10000

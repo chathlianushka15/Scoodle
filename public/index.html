@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scoodle: every opportunity, one place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Every opportunity.<br /><span>One place.</span></h1>
+      <p>Hackathons, free webinars, conferences, government schemes, funding and more.</p>
+      <div class="search">
+        <input id="q" type="text" placeholder="Search e.g. Deloitte, AI, scholarship..." />
+        <button class="btn" id="searchBtn">Search</button>
+      </div>
+    </section>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="filters">
+      <select id="cost"><option value="">Any cost</option><option value="free">Free only</option><option value="paid">Paid</option></select>
+      <select id="mode"><option value="">Any mode</option><option value="online">Online</option><option value="offline">Offline</option><option value="hybrid">Hybrid</option></select>
+      <select id="sort"><option value="">Nearest deadline</option><option value="latest">Latest added</option></select>
+      <button class="btn ghost" id="forYouBtn">For You</button>
+    </div>
+
+    <h2 class="section" id="closingTitle">Closing this week</h2>
+    <div class="grid" id="closing"></div>
+
+    <h2 class="section" id="listTitle">All opportunities</h2>
+    <div class="grid" id="list"></div>
+    <div class="pager" id="pager"></div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

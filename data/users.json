@@ -10,5 +10,28 @@
       "careers"
     ],
     "createdAt": "2026-10-25T09:01:21.075Z"
+  },
+  {
+    "id": 1792921346354,
+    "name": "Student",
+    "email": "student@x.com",
+    "password": "$2b$10$kMBCsW8Nwp32R8LFiIqD6.h783lVr4S.lQ7C69dTtHT4zX1/U7k5S",
+    "role": "student",
+    "interests": [],
+    "createdAt": "2026-10-25T09:42:26.354Z"
+  },
+  {
+    "id": 1792924200032,
+    "name": "Ansh",
+    "email": "shukach15@gmail.com",
+    "password": "$2b$10$htxR46Bv3qCdFp205Jvfz.Q8F8ZrWmI5Pf7F7hWdu9P1P1YpUPCqm",
+    "role": "student",
+    "interests": [
+      "design",
+      "environment",
+      "finance",
+      "coding"
+    ],
+    "createdAt": "2026-10-25T10:30:00.032Z"
   }
 ]

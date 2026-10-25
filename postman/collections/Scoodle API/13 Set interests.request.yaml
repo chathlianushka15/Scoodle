@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/feed/interests"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"interests":["business","careers"]}'
+order: 13000

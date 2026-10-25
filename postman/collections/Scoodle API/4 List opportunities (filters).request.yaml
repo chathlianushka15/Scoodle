@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/opportunities?type=conference&cost=free&page=1&limit=5"
+method: GET
+queryParams:
+  type: conference
+  cost: free
+  page: "1"
+  limit: "5"
+scripts:
+  - type: afterResponse
+    code: const r = pm.response.json().results; if (r && r.length) pm.collectionVariables.set('oppId', r[0].id);
+    language: text/javascript
+order: 4000
