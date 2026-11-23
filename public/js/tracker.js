@@ -2,7 +2,6 @@
 if (!getToken()) location.href = '/login.html';
 
 const STATUSES = ['saved', 'applied', 'shortlisted', 'rejected'];
-const ICONS = { hackathon: '💻', competition: '🏆', webinar: '🎥', conference: '🎤', government: '🏛️', funding: '💰', scholarship: '🎓' };
 
 let records = [];   // all tracker records of this user
 let current = '';   // '' means "All"
@@ -18,10 +17,12 @@ function renderTabs() {
     .join('');
 }
 
-function cardHtml(r) {
+// Uses coverHtml() from cards.js, so images and covers match the rest of the site
+function trackerCardHtml(r) {
   const o = r.opportunity;
   if (!o) return ''; // the opportunity was deleted by an admin
 
+  const img = o.poster || o.image;
   const badge = r.daysLeft === null
     ? ''
     : `<span class="badge ${r.daysLeft <= 7 ? 'urgent' : ''}">${r.daysLeft < 0 ? 'Closed' : r.daysLeft + ' days left'}</span>`;
@@ -32,18 +33,18 @@ function cardHtml(r) {
 
   return `
     <div class="card">
-      <div class="thumb t-${esc(o.type)}">${o.poster ? `<img src="${esc(o.poster)}" alt="poster" />` : (ICONS[o.type] || '✨')}</div>
+      <a href="/opportunity.html?id=${o.id}" class="thumb t-${esc(o.type)}">${coverHtml(o)}${img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()" />` : ''}</a>
       <div class="card-body">
         <div class="badges">
           <span class="badge">${esc(o.type)}</span>
           <span class="badge ${o.cost === 'free' ? 'free' : ''}">${esc(o.cost)}</span>
           ${badge}
         </div>
-        <h3>${esc(o.title)}</h3>
-        <div class="org">${esc(o.organizer)}${o.deadline ? ' · Deadline ' + esc(o.deadline) : ''}</div>
+        <h3><a href="/opportunity.html?id=${o.id}">${esc(o.title)}</a></h3>
+        <div class="org">${esc(o.organizer)}${o.deadline ? ' · ' + esc(o.deadline) : ''}</div>
         <select class="status-select" data-id="${r.id}">${options}</select>
         <div class="actions">
-          <a class="btn" href="${safeUrl(o.link)}" target="_blank" rel="noopener">View</a>
+          <a class="btn" href="/opportunity.html?id=${o.id}">Details</a>
           <button class="btn ghost" data-remove="${r.id}">Remove</button>
         </div>
       </div>
@@ -53,7 +54,7 @@ function cardHtml(r) {
 function render() {
   renderTabs();
   const shown = current ? records.filter((r) => r.status === current) : records;
-  const html = shown.map(cardHtml).join('');
+  const html = shown.map(trackerCardHtml).join('');
   document.getElementById('list').innerHTML =
     html || '<div class="msg">Nothing here yet. Go to Explore and click Save on an opportunity.</div>';
 }
@@ -69,13 +70,12 @@ async function load() {
     });
     render();
   } catch (e) {
-    // An expired token means the user must log in again
     if (/token|login/i.test(e.message)) { localStorage.clear(); location.href = '/login.html'; return; }
     document.getElementById('list').innerHTML = `<div class="msg">${esc(e.message)}</div>`;
   }
 }
 
-// Event delegation: one listener for tabs, status dropdowns and remove buttons
+// Event delegation: one listener for tabs and remove buttons
 document.addEventListener('click', async (e) => {
   const tab = e.target.closest('[data-tab]');
   if (tab) { current = tab.dataset.tab; render(); }

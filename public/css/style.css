@@ -165,3 +165,112 @@ textarea { resize: vertical; }
 .stk-left { top: -26px; left: -22px; transform: rotate(-10deg); }
 .stk-right { top: -26px; right: -22px; transform: rotate(10deg); }
 @media (max-width: 700px) { .stk { width: 56px; } }
+
+/* Stickers */
+.stk {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0 var(--line));
+  object-fit: contain;
+  z-index: 2;
+  animation: stkFloat 4s ease-in-out infinite;
+}
+
+.stk-left,
+.stk-tl {
+  top: 60px;
+  left: -20px;
+  width: 72px;
+  height: auto;
+  --rot: -8deg;
+  transform: rotate(-8deg);
+}
+
+.stk-right,
+.stk-tr {
+  top: 60px;
+  right: -20px;
+  width: 72px;
+  height: auto;
+  --rot: 8deg;
+  transform: rotate(8deg);
+}
+
+.stk-bottom-left,
+.stk-bl {
+  bottom: 24px;
+  left: -20px;
+  width: 76px;
+  height: auto;
+  --rot: 6deg;
+  transform: rotate(6deg);
+}
+
+.stk-bottom-right,
+.stk-br {
+  bottom: 24px;
+  right: -20px;
+  width: 76px;
+  height: auto;
+  --rot: -6deg;
+  transform: rotate(-6deg);
+}
+
+/* Submit page stickers */
+.form-box {
+  position: relative;
+  overflow: visible;
+}
+
+.form-box .auth-bar {
+  border-radius: 18px 18px 0 0;
+}
+
+.stk-submit-1 {
+  top: 90px;
+  left: -56px;
+  width: 68px;
+  height: auto;
+  --rot: -8deg;
+  transform: rotate(-8deg);
+}
+
+.stk-submit-2 {
+  top: 180px;
+  right: -56px;
+  width: 68px;
+  height: auto;
+  --rot: 8deg;
+  transform: rotate(8deg);
+}
+
+.stk-submit-3 {
+  top: 330px;
+  left: -56px;
+  width: 68px;
+  height: auto;
+  --rot: 7deg;
+  transform: rotate(7deg);
+}
+
+@keyframes stkFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-3px) rotate(var(--rot, 0deg));
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero .stk,
+  .stk {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stk {
+    animation: none !important;
+  }
+}

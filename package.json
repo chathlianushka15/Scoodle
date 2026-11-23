@@ -9,7 +9,8 @@
   "ingest": "node scripts/ingest.js",
   "lint": "eslint .",
   "fetch:confs": "node scripts/fetch-confs.js",
-  "fetch:live": "node scripts/fetch-live.js"
+  "fetch:live": "node scripts/fetch-live.js",
+  "enrich": "node scripts/enrich-images.js"
 },
   "keywords": [],
   "author": "",

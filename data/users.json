@@ -33,5 +33,28 @@
       "coding"
     ],
     "createdAt": "2026-10-25T10:30:00.032Z"
+  },
+  {
+    "id": 1792997703424,
+    "name": "hekko",
+    "email": "lfiagf@gmail.com",
+    "password": "$2b$10$/HWeM9X8tXKXcfBEwqzCFOglPjnPtGertVSUPkt2xrZCUGMq1eNFq",
+    "role": "student",
+    "interests": [
+      "ai"
+    ],
+    "createdAt": "2026-10-26T06:55:03.424Z"
+  },
+  {
+    "id": 1793004281388,
+    "name": "Anushka",
+    "email": "anushhli@gmail.com",
+    "password": "$2b$10$mjO9lLbmR5i8nDjcwDU1Fui8DyUho.rBkdkjMrmwn6tNvCrjWpuBO",
+    "role": "student",
+    "interests": [
+      "environment",
+      "science"
+    ],
+    "createdAt": "2026-10-26T08:44:41.388Z"
   }
 ]
