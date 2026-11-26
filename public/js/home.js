@@ -54,6 +54,28 @@ async function loadList() {
   }
 }
 
+// Counter strip: real numbers from the API
+async function loadStats() {
+  const box = document.getElementById('statsStrip');
+  try {
+    const s = await api('/stats');
+    const when = s.updated
+      ? (new Date(s.updated).toDateString() === new Date().toDateString() ? 'today' : new Date(s.updated).toISOString().slice(0, 10))
+      : 'not yet';
+    const tile = (num, label) => `<div class="stat-tile"><div class="stat-num">${esc(num)}</div><div class="stat-label">${esc(label)}</div></div>`;
+    box.innerHTML =
+      tile(s.total, 'Open opportunities') +
+      tile(s.live, 'Fetched live') +
+      tile(s.liveSources, 'Live sources') +
+      tile(s.categories, 'Categories') +
+      tile(s.closingSoon, 'Closing this week') +
+      tile(when, 'Last updated');
+  } catch (e) {
+    box.remove(); // the strip is optional, so hide it if the API fails
+  }
+}
+loadStats();
+
 // Events
 document.getElementById('searchBtn').onclick = () => { state.forYou = false; state.page = 1; loadList(); };
 document.getElementById('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('searchBtn').click(); });

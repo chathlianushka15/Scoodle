@@ -3,4 +3,4 @@ node_modules
 uploads/*
 !uploads/.gitkeep
 ui.jpg
-yo.jpg
+yo.jpgnode -e "console.log(require('crypto').randomBytes(32).toString('hex'))"

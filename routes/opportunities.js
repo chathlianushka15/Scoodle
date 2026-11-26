@@ -201,4 +201,40 @@ router.post('/:id/poster', authenticate, requireAdmin, upload.single('poster'), 
     next(err);
   }
 });
+// PATCH /api/opportunities/:id/form  (admin only): attach or replace the application form
+router.patch('/:id/form', authenticate, requireAdmin, async (req, res, next) => {
+  try {
+    const { questions } = req.body;
+    if (!Array.isArray(questions) || questions.length > 10) {
+      return res.status(400).json({ error: 'questions must be an array of at most 10' });
+    }
+
+    const cleaned = [];
+    for (const [i, q] of questions.entries()) {
+      if (!q.label || !['text', 'textarea', 'select'].includes(q.type)) {
+        return res.status(400).json({ error: `Question ${i + 1} needs a label and a type (text, textarea or select)` });
+      }
+      if (q.type === 'select' && (!Array.isArray(q.options) || q.options.length < 2)) {
+        return res.status(400).json({ error: `Question ${i + 1} needs at least 2 options` });
+      }
+      cleaned.push({
+        id: 'q' + (i + 1),
+        label: clean(q.label),
+        type: q.type,
+        required: !!q.required,
+        options: q.type === 'select' ? q.options.map(clean) : [],
+      });
+    }
+
+    const list = await db.read('opportunities');
+    const item = list.find((o) => o.id === Number(req.params.id));
+    if (!item) return res.status(404).json({ error: 'Opportunity not found' });
+
+    item.form = { questions: cleaned }; // an empty array removes the form
+    await db.write('opportunities', list);
+    res.json(item);
+  } catch (err) {
+    next(err);
+  }
+});
 module.exports = router;

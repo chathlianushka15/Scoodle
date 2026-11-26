@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forms | Scoodle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>Application forms</h1>
+      <p class="muted">Attach questions to an opportunity and read the responses.</p>
+    </section>
+
+    <div class="panel">
+      <strong>1. Find an opportunity</strong>
+      <div class="search" style="width:100%;max-width:none">
+        <input id="findQ" type="text" placeholder="Search by title, e.g. Hackathon" />
+        <button class="btn" id="findBtn" type="button">Search</button>
+      </div>
+      <select id="oppSelect" style="width:100%"><option value="">Search first, then choose...</option></select>
+    </div>
+
+    <h2 class="section">2. Questions</h2>
+    <div class="panel">
+      <p class="muted">One question per line, in this format: <code>Label | type | required | options</code><br />
+      Types: <code>text</code>, <code>textarea</code>, <code>select</code>. Required: <code>yes</code> or <code>no</code>. Options only for select, separated by commas.</p>
+      <textarea id="qText" rows="7" style="width:100%" placeholder="Full name | text | yes
+Why do you want to join? | textarea | yes
+Year of study | select | yes | 1st, 2nd, 3rd, 4th"></textarea>
+      <div class="actions">
+        <button class="btn" id="saveForm" type="button">Save form</button>
+        <button class="btn ghost" id="viewResp" type="button">View responses</button>
+      </div>
+      <div class="auth-error" id="formError"></div>
+      <div class="success" id="formOk"></div>
+    </div>
+
+    <h2 class="section">3. Responses</h2>
+    <div class="panel" id="responses"><div class="muted">Choose an opportunity and click View responses.</div></div>
+    <div style="height:60px"></div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/forms.js"></script>
+</body>
+</html>

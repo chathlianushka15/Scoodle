@@ -56,5 +56,32 @@
       "science"
     ],
     "createdAt": "2026-10-26T08:44:41.388Z"
+  },
+  {
+    "id": 1795601029682,
+    "name": "Manjeev Chathli",
+    "email": "manjivchathli@gmail.com",
+    "password": "$2b$10$h0hoy9mL/QYkmxzdMGizHOwUeDs.GfonoburHGU/8fCTYTqNjia0i",
+    "role": "student",
+    "interests": [],
+    "createdAt": "2026-11-25T10:03:49.682Z"
+  },
+  {
+    "id": 1795666786064,
+    "name": "Anushka",
+    "email": "anushkachathli@gmail.com",
+    "password": "$2b$10$mCQ1OsZbyz9y3oGk21G6ce6VtR.uzBokRdOANDhfL3g9GXEfxNoem",
+    "role": "student",
+    "interests": [],
+    "createdAt": "2026-11-26T04:19:46.064Z"
+  },
+  {
+    "id": 1795697733988,
+    "name": "asdfghjk",
+    "email": "wfkwelw@gmail.com",
+    "password": "$2b$10$PQKumfPCWkxFZeQpGWgEwO/v0LZcqVUw0iGtW1PBVR3gsIGAh1rkG",
+    "role": "student",
+    "interests": [],
+    "createdAt": "2026-11-26T12:55:33.988Z"
   }
 ]

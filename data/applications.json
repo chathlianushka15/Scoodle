@@ -102,5 +102,21 @@
     "status": "saved",
     "createdAt": "2026-10-26T10:00:50.696Z",
     "updatedAt": "2026-10-26T10:00:50.696Z"
+  },
+  {
+    "id": 1795587379930,
+    "userId": 1792918881075,
+    "opportunityId": 1792934998008,
+    "status": "applied",
+    "createdAt": "2026-11-25T06:16:19.929Z",
+    "updatedAt": "2026-11-25T06:16:19.929Z"
+  },
+  {
+    "id": 1795666810542,
+    "userId": 1795666786064,
+    "opportunityId": 1795500469786,
+    "status": "saved",
+    "createdAt": "2026-11-26T04:20:10.542Z",
+    "updatedAt": "2026-11-26T04:20:10.542Z"
   }
 ]

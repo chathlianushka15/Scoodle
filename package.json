@@ -10,7 +10,9 @@
   "lint": "eslint .",
   "fetch:confs": "node scripts/fetch-confs.js",
   "fetch:live": "node scripts/fetch-live.js",
-  "enrich": "node scripts/enrich-images.js"
+  "enrich": "node scripts/enrich-images.js",
+  "fetch:contests": "node scripts/fetch-contests.js",
+  "fetch:od": "node scripts/fetch-od.js"
 },
   "keywords": [],
   "author": "",

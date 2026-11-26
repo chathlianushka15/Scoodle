@@ -12,7 +12,7 @@
   <header id="nav"></header>
 
   <main class="container">
-    <div class="auth-box">
+    <div class="auth-box" id="authBox">
       <div class="auth-bar">● ● ●&nbsp;&nbsp; scoodle.com/account</div>
       <div class="auth-body">
         <div class="tabs">
@@ -23,10 +23,59 @@
         <h1 id="authTitle">Welcome back</h1>
         <p class="muted" id="authSub">Log in to save and track opportunities.</p>
 
-        <form id="authForm">
-          <input id="name" type="text" placeholder="Your name" style="display:none" />
-          <input id="email" type="email" placeholder="Email" required />
-          <input id="password" type="password" placeholder="Password (min 6 characters)" required />
+        <form id="authForm" novalidate>
+          <input id="name" type="text" placeholder="Your name" class="reg-only" />
+          <input id="email" type="email" placeholder="Email" />
+          <input id="password" type="password" placeholder="Password" autocomplete="new-password" />
+
+          <div class="reg-only" id="meterBox">
+            <div class="meter"><div class="meter-bar" id="meterBar"></div></div>
+            <div class="meter-label" id="meterLabel"></div>
+            <ul class="rules" id="rules">
+              <li data-rule="length">At least 8 characters</li>
+              <li data-rule="case">Upper and lower case letters</li>
+              <li data-rule="number">At least one number</li>
+              <li data-rule="symbol">A symbol like ! or @ (makes it stronger)</li>
+            </ul>
+          </div>
+
+          <input id="confirm" type="password" placeholder="Confirm password" class="reg-only" autocomplete="new-password" />
+
+          <div class="reg-only reg-section">About you</div>
+          <input id="college" type="text" placeholder="College or school" class="reg-only" />
+          <div class="form-row reg-only">
+            <select id="stream">
+              <option value="">Stream</option>
+              <option>Engineering / Technology</option><option>Science</option><option>Commerce / Business</option>
+              <option>Arts / Humanities</option><option>Law</option><option>Medicine / Health</option>
+              <option>Design</option><option>Other</option>
+            </select>
+            <select id="year">
+              <option value="">Year of study</option>
+              <option>School (11-12)</option><option>1st</option><option>2nd</option><option>3rd</option>
+              <option>4th</option><option>5th</option><option>Postgraduate</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-row reg-only">
+            <select id="country">
+              <option value="">Country</option>
+              <option>India</option><option>Nepal</option><option>Bangladesh</option><option>Sri Lanka</option>
+              <option>United States</option><option>United Kingdom</option><option>Other</option>
+            </select>
+            <input id="age" type="number" min="13" max="70" placeholder="Age" />
+          </div>
+
+          <div class="reg-only reg-section">What are you looking for?</div>
+          <div class="reg-only looking" id="looking">
+            <label><input type="checkbox" value="hackathon" /> Hackathons</label>
+            <label><input type="checkbox" value="competition" /> Competitions</label>
+            <label><input type="checkbox" value="scholarship" /> Scholarships</label>
+            <label><input type="checkbox" value="conference" /> Conferences</label>
+            <label><input type="checkbox" value="webinar" /> Webinars</label>
+            <label><input type="checkbox" value="funding" /> Funding</label>
+            <label><input type="checkbox" value="government" /> Government</label>
+          </div>
+
           <button class="btn" id="submitBtn" type="submit">Login</button>
         </form>
 

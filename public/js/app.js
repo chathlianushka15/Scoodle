@@ -34,7 +34,7 @@ function renderNav() {
     '<a href="/submit.html">Submit</a>',
   ];
   if (user) links.splice(2, 0, '<a href="/interests.html">Interests</a>');
-  if (user && user.role === 'admin') links.push('<a href="/admin.html">Admin</a>');
+   if (user && user.role === 'admin') links.push('<a href="/admin.html">Admin</a>');
   links.push(
     user
       ? `<span>Hi, ${esc(user.name)}</span><button class="btn ghost" onclick="logout()">Logout</button>`

@@ -4,6 +4,9 @@ const SOURCE_LABELS = {
   'confs.tech': 'confs.tech (open-source conference dataset)',
   gitnation: 'GitNation public API',
   hackclub: 'Hack Club events API',
+  ctftime: 'CTFtime.org (open API)',
+  codeforces: 'Codeforces API',
+  opportunitydesk: 'Opportunity Desk (public feed)',
   curated: 'Curated sample data',
   'unstop-sample': 'Sample data',
   'youth-forum-sample': 'Sample data',
@@ -23,6 +26,36 @@ async function saveOpp(btn, oppId) {
   }
 }
 
+// Builds the application form from the questions stored in the opportunity
+function formHtml(o, alreadyApplied) {
+  const questions = (o.form && o.form.questions) || [];
+  if (!questions.length) return '';
+
+  if (!getToken()) {
+    return `<div class="apply-box"><h2>Apply on Scoodle</h2><p>This opportunity has an application form. <a href="/login.html"><strong>Log in</strong></a> to fill it.</p></div>`;
+  }
+  if (alreadyApplied) {
+    return `<div class="apply-box"><h2>Apply on Scoodle</h2><p class="success">You have already applied. Track it in <a href="/tracker.html"><strong>My Tracker</strong></a>.</p></div>`;
+  }
+
+  const fields = questions.map((q) => {
+    const label = `<label for="${esc(q.id)}">${esc(q.label)}${q.required ? ' <span class="req">*</span>' : ''}</label>`;
+    if (q.type === 'textarea') return `${label}<textarea id="${esc(q.id)}" rows="4" ${q.required ? 'required' : ''}></textarea>`;
+    if (q.type === 'select') {
+      return `${label}<select id="${esc(q.id)}" ${q.required ? 'required' : ''}><option value="">Choose...</option>${q.options.map((op) => `<option>${esc(op)}</option>`).join('')}</select>`;
+    }
+    return `${label}<input id="${esc(q.id)}" type="text" ${q.required ? 'required' : ''} />`;
+  }).join('');
+
+  return `
+    <div class="apply-box">
+      <h2>Apply on Scoodle</h2>
+      <form id="applyForm">${fields}<button class="btn" type="submit">Submit application</button></form>
+      <div class="auth-error" id="applyError"></div>
+      <div class="success" id="applyOk"></div>
+    </div>`;
+}
+
 async function load() {
   const box = document.getElementById('detail');
   try {
@@ -35,6 +68,15 @@ async function load() {
     const left = daysLeft(o.deadline);
     const source = SOURCE_LABELS[o.source] || o.source || 'Unknown';
     document.title = o.title + ' | Scoodle';
+
+    // Has this student already applied through the form?
+    let alreadyApplied = false;
+    if (getToken() && o.form && o.form.questions && o.form.questions.length) {
+      try {
+        const mine = await api('/responses/mine');
+        alreadyApplied = mine.some((r) => r.opportunityId === o.id);
+      } catch (e) { /* ignore: the form still shows */ }
+    }
 
     box.innerHTML = `
       <a class="back" href="/category.html?type=${esc(o.type)}">← Back to ${esc(o.type)}s</a>
@@ -68,11 +110,12 @@ async function load() {
           ${o.howToApply ? `<h2>How to apply</h2><p>${esc(o.howToApply)}</p>` : ''}
           ${(o.tags || []).length ? `<div class="badges" style="margin-top:14px">${o.tags.map((t) => `<span class="badge">${esc(t)}</span>`).join('')}</div>` : ''}
 
+          ${formHtml(o, alreadyApplied)}
+
           <div class="note">Details can change. Always confirm dates, prices and eligibility on the official website before you register.</div>
 
           <div class="actions" style="margin-top:20px">
-            ${o.link ? `<a class="btn" href="${safeUrl(o.link)}" target="_blank" rel="noopener">Go to official website ↗</a>` : ''}
-            <button class="btn ghost" id="saveBtn">Save</button>
+            ${o.link ? `<a class="btn ${o.form && o.form.questions && o.form.questions.length ? 'ghost' : ''}" href="${safeUrl(o.link)}" target="_blank" rel="noopener">${o.form && o.form.questions && o.form.questions.length ? 'Organizer website ↗' : 'Go to official website ↗'}</a>` : ''}            <button class="btn ghost" id="saveBtn">Save</button>
           </div>
         </div>
       </div>
@@ -83,7 +126,24 @@ async function load() {
 
     document.getElementById('saveBtn').onclick = (e) => saveOpp(e.target, o.id);
 
-    // Related opportunities of the same type
+    // Submit the application form
+    const form = document.getElementById('applyForm');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        document.getElementById('applyError').textContent = '';
+        const answers = {};
+        o.form.questions.forEach((q) => { answers[q.id] = document.getElementById(q.id).value.trim(); });
+        try {
+          await api('/responses', { method: 'POST', body: JSON.stringify({ opportunityId: o.id, answers }) });
+          form.remove();
+          document.getElementById('applyOk').textContent = 'Application submitted! It is now marked as applied in your tracker.';
+        } catch (err) {
+          document.getElementById('applyError').textContent = err.message;
+        }
+      });
+    }
+
     const rel = await api(`/opportunities?type=${encodeURIComponent(o.type)}&limit=6`);
     showCards(document.getElementById('related'), rel.results.filter((r) => r.id !== o.id).slice(0, 3), 'No related opportunities yet.');
   } catch (e) {
