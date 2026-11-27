@@ -4,16 +4,17 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "start": "node server.js",
-  "dev": "nodemon server.js",
-  "ingest": "node scripts/ingest.js",
-  "lint": "eslint .",
-  "fetch:confs": "node scripts/fetch-confs.js",
-  "fetch:live": "node scripts/fetch-live.js",
-  "enrich": "node scripts/enrich-images.js",
-  "fetch:contests": "node scripts/fetch-contests.js",
-  "fetch:od": "node scripts/fetch-od.js"
-},
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "ingest": "node scripts/ingest.js",
+    "lint": "eslint .",
+    "fetch:confs": "node scripts/fetch-confs.js",
+    "fetch:live": "node scripts/fetch-live.js",
+    "enrich": "node scripts/enrich-images.js",
+    "fetch:contests": "node scripts/fetch-contests.js",
+    "fetch:od": "node scripts/fetch-od.js",
+    "migrate": "node scripts/migrate.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -23,6 +24,7 @@
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
     "multer": "^2.5.0"
   },
   "devDependencies": {

@@ -1,240 +1,134 @@
 const express = require('express');
-const db = require('../utils/db');
+const Opportunity = require('../models/Opportunity');
+const Application = require('../models/Application');
+const AppError = require('../utils/AppError');
 const { authenticate, requireAdmin } = require('../middleware/auth');
 const upload = require('../middleware/upload');
+
 const router = express.Router();
-
-const TYPES = ['hackathon', 'competition', 'webinar', 'conference', 'government', 'funding', 'scholarship'];
 const MODES = ['online', 'offline', 'hybrid'];
+const clean = (s) => String(s ?? '').replace(/[<>]/g, '').trim();
+const escapeRx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// Sanitization: remove < > so nobody can inject HTML/scripts, and trim spaces
-const clean = (s) => String(s).replace(/[<>]/g, '').trim();
-
-// GET /api/opportunities  (public)
-// Query params: type, cost, mode, q, sort, page, limit
-router.get('/', async (req, res, next) => {
-  try {
-    const { type, cost, mode, q, sort, page = 1, limit = 10 } = req.query;
-    let list = (await db.read('opportunities')).filter((o) => o.status === 'approved');
-
-    // Filters
-    if (type) list = list.filter((o) => o.type === type);
-    if (cost) list = list.filter((o) => o.cost === cost);
-    if (mode) list = list.filter((o) => o.mode === mode);
-
-    // Search in title, organizer, description and tags
-    if (q) {
-      const term = q.toLowerCase();
-      list = list.filter((o) =>
-        [o.title, o.organizer, o.description, ...(o.tags || [])]
-          .join(' ')
-          .toLowerCase()
-          .includes(term)
-      );
-    }
-
-    // Sorting: "latest" or default (nearest deadline first, no-deadline last)
-    if (sort === 'latest') {
-      list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    } else {
-      list.sort((a, b) => {
-        if (!a.deadline) return 1;
-        if (!b.deadline) return -1;
-        return new Date(a.deadline) - new Date(b.deadline);
-      });
-    }
-
-    // Pagination
-    const pageNum = Math.max(parseInt(page) || 1, 1);
-    const limitNum = Math.min(Math.max(parseInt(limit) || 10, 1), 50);
-    const total = list.length;
-    const results = list.slice((pageNum - 1) * limitNum, pageNum * limitNum);
-
-    res.json({ total, page: pageNum, pages: Math.ceil(total / limitNum), results });
-  } catch (err) {
-    next(err);
+// GET /api/opportunities  (public): filters, search, sort, pagination
+router.get('/', async (req, res) => {
+  const { type, cost, mode, selection, q, sort, page = 1, limit = 10 } = req.query;
+  const filter = { status: 'approved' };
+  if (type) filter.type = String(type);
+  if (cost) filter.cost = String(cost);
+  if (mode) filter.mode = String(mode);
+  if (selection) filter.selection = selection === 'open' ? { $in: ['open', null] } : String(selection);
+  if (q) {
+    const rx = new RegExp(escapeRx(String(q)), 'i');
+    filter.$or = [{ title: rx }, { organizer: rx }, { description: rx }, { tags: rx }];
   }
+
+  const pageNum = Math.max(parseInt(page) || 1, 1);
+  const limitNum = Math.min(Math.max(parseInt(limit) || 10, 1), 50);
+  const total = await Opportunity.countDocuments(filter);
+
+  // Aggregation pipeline: nearest deadline first, listings without a deadline last
+  const order = sort === 'latest' ? { createdAt: -1 } : { noDeadline: 1, deadline: 1 };
+  const results = await Opportunity.aggregate([
+    { $match: filter },
+    { $addFields: { noDeadline: { $cond: [{ $ifNull: ['$deadline', false] }, 0, 1] } } },
+    { $sort: order },
+    { $skip: (pageNum - 1) * limitNum },
+    { $limit: limitNum },
+    { $project: { _id: 0, __v: 0, noDeadline: 0 } },
+  ]);
+
+  res.json({ total, page: pageNum, pages: Math.ceil(total / limitNum), results });
 });
 
-// GET /api/opportunities/closing-soon  (public): deadline within next 7 days
-router.get('/closing-soon', async (req, res, next) => {
-  try {
-    const now = Date.now();
-    const week = now + 7 * 24 * 60 * 60 * 1000;
-    const list = (await db.read('opportunities'))
-      .filter((o) => o.status === 'approved' && o.deadline)
-      .filter((o) => {
-        const d = new Date(o.deadline).getTime();
-        return d >= now && d <= week;
-      })
-      .sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
-    res.json(list);
-  } catch (err) {
-    next(err);
-  }
+// GET /api/opportunities/closing-soon  (uses the static method on the model)
+router.get('/closing-soon', async (req, res) => {
+  res.json(await Opportunity.closingSoon());
 });
 
-// GET /api/opportunities/pending  (admin only): submissions waiting for approval
-router.get('/pending', authenticate, requireAdmin, async (req, res, next) => {
-  try {
-    const list = (await db.read('opportunities')).filter((o) => o.status === 'pending');
-    res.json(list);
-  } catch (err) {
-    next(err);
-  }
+// GET /api/opportunities/pending  (admin)
+router.get('/pending', authenticate, requireAdmin, async (req, res) => {
+  res.json(await Opportunity.find({ status: 'pending' }));
 });
 
 // GET /api/opportunities/:id  (public)
-router.get('/:id', async (req, res, next) => {
-  try {
-    const list = await db.read('opportunities');
-    const item = list.find((o) => o.id === Number(req.params.id));
-    if (!item || item.status !== 'approved') {
-      return res.status(404).json({ error: 'Opportunity not found' });
-    }
-    res.json(item);
-  } catch (err) {
-    next(err);
-  }
+router.get('/:id', async (req, res) => {
+  const item = await Opportunity.findOne({ id: Number(req.params.id), status: 'approved' });
+  if (!item) throw new AppError('Opportunity not found', 404);
+  res.json(item);
 });
 
-// POST /api/opportunities  (logged in)
-// Student submissions are "pending", admin submissions are "approved"
-router.post('/', authenticate, async (req, res, next) => {
-  try {
-const { title, type, organizer, description, mode, cost, deadline, link, tags,
-  image, eligibility, ageMin, ageMax, countries, benefits, howToApply, selection } = req.body;
-    // Validation
-    if (!title || !type || !organizer) {
-      return res.status(400).json({ error: 'title, type and organizer are required' });
-    }
-    if (!TYPES.includes(type)) {
-      return res.status(400).json({ error: `type must be one of: ${TYPES.join(', ')}` });
-    }
-    if (mode && !MODES.includes(mode)) {
-      return res.status(400).json({ error: `mode must be one of: ${MODES.join(', ')}` });
-    }
-    if (cost && !['free', 'paid'].includes(cost)) {
-      return res.status(400).json({ error: 'cost must be free or paid' });
-    }
-    if (deadline && isNaN(new Date(deadline).getTime())) {
-      return res.status(400).json({ error: 'deadline must be a valid date (YYYY-MM-DD)' });
-    }
+// POST /api/opportunities  (logged in): students create "pending", admins "approved"
+router.post('/', authenticate, async (req, res) => {
+  const b = req.body;
+  if (!b.title || !b.type || !b.organizer) throw new AppError('title, type and organizer are required');
+  if (b.mode && !MODES.includes(b.mode)) throw new AppError(`mode must be one of: ${MODES.join(', ')}`);
+  if (b.cost && !['free', 'paid'].includes(b.cost)) throw new AppError('cost must be free or paid');
+  if (b.deadline && isNaN(new Date(b.deadline).getTime())) throw new AppError('deadline must be a valid date (YYYY-MM-DD)');
 
-    const item = {
-      id: Date.now(),
-      title: clean(title),
-      type,
-      organizer: clean(organizer),
-      description: description ? clean(description) : '',
-      mode: mode || 'online',
-      cost: cost || 'free',
-      deadline: deadline || null,
-      link: link ? clean(link) : '',
-      tags: Array.isArray(tags) ? tags.map((t) => clean(t).toLowerCase()) : [],
-            image: image ? clean(image) : '',
-      eligibility: eligibility ? clean(eligibility) : '',
-      ageMin: Number(ageMin) || null,
-      ageMax: Number(ageMax) || null,
-      countries: Array.isArray(countries) ? countries.map((c) => clean(c)) : ['India'],
-      benefits: benefits ? clean(benefits) : '',
-      howToApply: howToApply ? clean(howToApply) : '',
-      selection: ['open', 'merit-based', 'application-based'].includes(selection) ? selection : 'open',
-      status: req.user.role === 'admin' ? 'approved' : 'pending',
-      submittedBy: req.user.id,
-      source: 'manual',
-      createdAt: new Date().toISOString(),
-    };
-
-    const list = await db.read('opportunities');
-    list.push(item);
-    await db.write('opportunities', list);
-
-    res.status(201).json(item);
-  } catch (err) {
-    next(err);
-  }
+  // The schema validates type (enum), title (required) and the deadline format
+  const item = await Opportunity.create({
+    title: clean(b.title),
+    type: b.type,
+    organizer: clean(b.organizer),
+    description: clean(b.description),
+    mode: b.mode || 'online',
+    cost: b.cost || 'free',
+    deadline: b.deadline || null,
+    link: clean(b.link),
+    tags: Array.isArray(b.tags) ? b.tags.map((t) => clean(t).toLowerCase()) : [],
+    image: clean(b.image),
+    eligibility: clean(b.eligibility),
+    ageMin: Number(b.ageMin) || null,
+    ageMax: Number(b.ageMax) || null,
+    countries: Array.isArray(b.countries) ? b.countries.map(clean) : ['India'],
+    benefits: clean(b.benefits),
+    howToApply: clean(b.howToApply),
+    selection: b.selection,
+    status: req.user.role === 'admin' ? 'approved' : 'pending',
+    submittedBy: req.user.id,
+    source: 'manual',
+  });
+  res.status(201).json(item);
 });
 
-// PATCH /api/opportunities/:id/approve  (admin only)
-router.patch('/:id/approve', authenticate, requireAdmin, async (req, res, next) => {
-  try {
-    const list = await db.read('opportunities');
-    const item = list.find((o) => o.id === Number(req.params.id));
-    if (!item) return res.status(404).json({ error: 'Opportunity not found' });
-
-    item.status = 'approved';
-    await db.write('opportunities', list);
-    res.json(item);
-  } catch (err) {
-    next(err);
-  }
+// PATCH /api/opportunities/:id/approve  (admin)
+router.patch('/:id/approve', authenticate, requireAdmin, async (req, res) => {
+  const item = await Opportunity.findOneAndUpdate({ id: Number(req.params.id) }, { status: 'approved' }, { new: true });
+  if (!item) throw new AppError('Opportunity not found', 404);
+  res.json(item);
 });
 
-// DELETE /api/opportunities/:id  (admin only)
-router.delete('/:id', authenticate, requireAdmin, async (req, res, next) => {
-  try {
-    const list = await db.read('opportunities');
-    const index = list.findIndex((o) => o.id === Number(req.params.id));
-    if (index === -1) return res.status(404).json({ error: 'Opportunity not found' });
+// PATCH /api/opportunities/:id/form  (admin): attach or replace the embedded application form
+router.patch('/:id/form', authenticate, requireAdmin, async (req, res) => {
+  const { questions } = req.body;
+  if (!Array.isArray(questions) || questions.length > 10) throw new AppError('questions must be an array of at most 10');
 
-    list.splice(index, 1);
-    await db.write('opportunities', list);
-    res.json({ message: 'Deleted' });
-  } catch (err) {
-    next(err);
-  }
+  const cleaned = questions.map((q, i) => {
+    if (!q.label || !['text', 'textarea', 'select'].includes(q.type)) throw new AppError(`Question ${i + 1} needs a label and a type`);
+    if (q.type === 'select' && (!Array.isArray(q.options) || q.options.length < 2)) throw new AppError(`Question ${i + 1} needs at least 2 options`);
+    return { id: 'q' + (i + 1), label: clean(q.label), type: q.type, required: !!q.required, options: q.type === 'select' ? q.options.map(clean) : [] };
+  });
+
+  const item = await Opportunity.findOneAndUpdate({ id: Number(req.params.id) }, { form: { questions: cleaned } }, { new: true });
+  if (!item) throw new AppError('Opportunity not found', 404);
+  res.json(item);
 });
-// POST /api/opportunities/:id/poster  (admin only): upload a poster image
-router.post('/:id/poster', authenticate, requireAdmin, upload.single('poster'), async (req, res, next) => {
-  try {
-    if (!req.file) return res.status(400).json({ error: 'Attach an image in the "poster" field' });
 
-    const list = await db.read('opportunities');
-    const item = list.find((o) => o.id === Number(req.params.id));
-    if (!item) return res.status(404).json({ error: 'Opportunity not found' });
-
-    item.poster = `/uploads/${req.file.filename}`;
-    await db.write('opportunities', list);
-    res.json(item);
-  } catch (err) {
-    next(err);
-  }
+// DELETE /api/opportunities/:id  (admin): also removes tracker records that point to it
+router.delete('/:id', authenticate, requireAdmin, async (req, res) => {
+  const item = await Opportunity.findOneAndDelete({ id: Number(req.params.id) });
+  if (!item) throw new AppError('Opportunity not found', 404);
+  await Application.deleteMany({ opportunityId: item.id });
+  res.json({ message: 'Deleted' });
 });
-// PATCH /api/opportunities/:id/form  (admin only): attach or replace the application form
-router.patch('/:id/form', authenticate, requireAdmin, async (req, res, next) => {
-  try {
-    const { questions } = req.body;
-    if (!Array.isArray(questions) || questions.length > 10) {
-      return res.status(400).json({ error: 'questions must be an array of at most 10' });
-    }
 
-    const cleaned = [];
-    for (const [i, q] of questions.entries()) {
-      if (!q.label || !['text', 'textarea', 'select'].includes(q.type)) {
-        return res.status(400).json({ error: `Question ${i + 1} needs a label and a type (text, textarea or select)` });
-      }
-      if (q.type === 'select' && (!Array.isArray(q.options) || q.options.length < 2)) {
-        return res.status(400).json({ error: `Question ${i + 1} needs at least 2 options` });
-      }
-      cleaned.push({
-        id: 'q' + (i + 1),
-        label: clean(q.label),
-        type: q.type,
-        required: !!q.required,
-        options: q.type === 'select' ? q.options.map(clean) : [],
-      });
-    }
-
-    const list = await db.read('opportunities');
-    const item = list.find((o) => o.id === Number(req.params.id));
-    if (!item) return res.status(404).json({ error: 'Opportunity not found' });
-
-    item.form = { questions: cleaned }; // an empty array removes the form
-    await db.write('opportunities', list);
-    res.json(item);
-  } catch (err) {
-    next(err);
-  }
+// POST /api/opportunities/:id/poster  (admin): upload a poster image
+router.post('/:id/poster', authenticate, requireAdmin, upload.single('poster'), async (req, res) => {
+  if (!req.file) throw new AppError('Attach an image in the "poster" field');
+  const item = await Opportunity.findOneAndUpdate({ id: Number(req.params.id) }, { poster: `/uploads/${req.file.filename}` }, { new: true });
+  if (!item) throw new AppError('Opportunity not found', 404);
+  res.json(item);
 });
+
 module.exports = router;

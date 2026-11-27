@@ -118,5 +118,29 @@
     "status": "saved",
     "createdAt": "2026-11-26T04:20:10.542Z",
     "updatedAt": "2026-11-26T04:20:10.542Z"
+  },
+  {
+    "id": 1795758721678,
+    "userId": 1795697733988,
+    "opportunityId": 1795500469807,
+    "status": "saved",
+    "createdAt": "2026-11-27T05:52:01.678Z",
+    "updatedAt": "2026-11-27T05:52:01.678Z"
+  },
+  {
+    "id": 1795758725514,
+    "userId": 1795697733988,
+    "opportunityId": 1792934997999,
+    "status": "saved",
+    "createdAt": "2026-11-27T05:52:05.514Z",
+    "updatedAt": "2026-11-27T05:52:05.514Z"
+  },
+  {
+    "id": 1795758728460,
+    "userId": 1795697733988,
+    "opportunityId": 1792921153676,
+    "status": "saved",
+    "createdAt": "2026-11-27T05:52:08.460Z",
+    "updatedAt": "2026-11-27T05:52:08.460Z"
   }
 ]
