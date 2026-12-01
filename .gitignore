@@ -4,3 +4,6 @@ uploads/*
 !uploads/.gitkeep
 ui.jpg
 yo.jpgnode -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+data/users.json
+data/responses.json
+data/applications.json
