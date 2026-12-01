@@ -49,17 +49,6 @@ Scoodle brings it together in one place:
 | Detail page with eligibility and source credit | Application tracker with CRUD | Upload posters, attach forms |
 | Live counter strip on the home page | Apply through on-site forms | View form responses |
 
-## 📸 Screenshots
-
-| Home | Detail page |
-|---|---|
-| ![Home](docs/home.png) | ![Detail](docs/detail.png) |
-
-| Tracker | React app |
-|---|---|
-| ![Tracker](docs/tracker.png) | ![React](docs/react.png) |
-
----
 
 ## 🏗️ Architecture
 
