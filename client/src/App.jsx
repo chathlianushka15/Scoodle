@@ -7,6 +7,7 @@ import Detail from './pages/Detail';
 import Login from './pages/Login';
 import Tracker from './pages/Tracker';
 import Interests from './pages/Interests';
+import Submit from './pages/Submit';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/tracker" element={<Tracker />} />
           <Route path="/interests" element={<Interests />} />
+          <Route path="/submit" element={<Submit />} />
         </Route>
         <Route path="*" element={<div className="msg">Page not found</div>} />
       </Route>
