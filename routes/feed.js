@@ -1,3 +1,4 @@
+const { cache } = require('../utils/cache');
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const Opportunity = require('../models/Opportunity');
@@ -16,7 +17,7 @@ function optionalAuth(req, res, next) {
   next();
 }
 
-router.get('/tags', async (req, res) => {
+router.get('/tags', cache(300), async (req, res) => {
   const tags = await Opportunity.distinct('tags', { status: 'approved' });
   res.json(tags.filter(Boolean).sort());
 });
