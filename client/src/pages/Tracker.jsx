@@ -1,3 +1,4 @@
+import PageHead from '../components/PageHead';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
@@ -33,7 +34,7 @@ export default function Tracker() {
 
   return (
     <>
-      <section className="page-head"><h1>My Tracker</h1></section>
+      <PageHead title="My Tracker" sub="Everything you saved or applied to, with deadlines in one place." left="sticker3" right="sticker4" />
       <div className="chips">
         {['', ...STATUSES].map((s) => (
           <span key={s || 'all'} className={`chip ${tab === s ? 'active' : ''}`} onClick={() => setTab(s)}>

@@ -1,3 +1,4 @@
+import PageHead from '../components/PageHead';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
@@ -49,10 +50,7 @@ function CategoryView({ type }) {
 
   return (
     <>
-      <section className="page-head">
-        <h1>{type[0].toUpperCase() + type.slice(1)}s</h1>
-        <p className="muted">{SUBS[type]}</p>
-      </section>
+      <PageHead title={type[0].toUpperCase() + type.slice(1) + 's'} sub={SUBS[type]} left="sticker4" right="sticker1" />
 
       <div className="chips">
         {TYPES.map((t) => (

@@ -1,3 +1,4 @@
+import PageHead from '../components/PageHead';
 import { useState } from 'react';
 import api, { errMsg } from '../api';
 
@@ -45,10 +46,7 @@ export default function Submit() {
 
   return (
     <>
-      <section className="page-head">
-        <h1>Submit an opportunity</h1>
-        <p className="muted">Found something we are missing? Add it. An admin reviews it before it goes live.</p>
-      </section>
+      <PageHead title="Submit an opportunity" sub="Found something we are missing? Add it. An admin reviews it before it goes live." left="sticker1" right="sticker2" />
 
       <div className="auth-box form-box">
         <div className="auth-bar">● ● ●&nbsp;&nbsp; scoodle.com/submit</div>

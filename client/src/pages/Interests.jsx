@@ -1,3 +1,4 @@
+import PageHead from '../components/PageHead';
 import { useState } from 'react';
 import api, { errMsg } from '../api';
 import useFetch from '../hooks/useFetch';
@@ -38,10 +39,7 @@ export default function Interests() {
 
   return (
     <>
-      <section className="page-head">
-        <h1>Pick your interests</h1>
-        <p className="muted">We use these to rank your For You feed. Click to select, then save.</p>
-      </section>
+      <PageHead title="Pick your interests" sub="We use these to rank your For You feed. Click to select, then save." left="sticker2" right="sticker3" />
 
       <div className="panel interest-panel">
         <input

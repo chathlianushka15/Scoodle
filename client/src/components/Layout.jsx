@@ -21,7 +21,8 @@ export default function Layout() {
               {/* Browse stays highlighted on every /browse/... page */}
               <NavLink to="/browse/conference" className={() => (pathname.startsWith('/browse') ? 'active' : '')}>Browse</NavLink>
               {user && <NavLink to="/interests">Interests</NavLink>}
-                            {user && <NavLink to="/submit">Submit</NavLink>}
+              {user && <NavLink to="/submit">Submit</NavLink>}
+              {user && user.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
               {user && <NavLink to="/tracker">My Tracker</NavLink>}
               {user ? (
                 <>
