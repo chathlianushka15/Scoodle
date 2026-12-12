@@ -1,8 +1,9 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const { pathname } = useLocation();
   return (
     <>
       <header>
@@ -17,6 +18,9 @@ export default function Layout() {
             </Link>
             <div className="links">
               <NavLink to="/" end>Explore</NavLink>
+              {/* Browse stays highlighted on every /browse/... page */}
+              <NavLink to="/browse/conference" className={() => (pathname.startsWith('/browse') ? 'active' : '')}>Browse</NavLink>
+              {user && <NavLink to="/interests">Interests</NavLink>}
               {user && <NavLink to="/tracker">My Tracker</NavLink>}
               {user ? (
                 <>
