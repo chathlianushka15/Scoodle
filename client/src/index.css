@@ -311,3 +311,11 @@ code { background: var(--butter); padding: 1px 6px; border-radius: 6px; font-siz
 .looking label { font-size: .9rem; display: flex; gap: 8px; align-items: center; cursor: pointer; }
 .looking input { width: 16px; height: 16px; padding: 0; accent-color: var(--line); }
 @media (max-width: 500px) { .rules, .looking { grid-template-columns: 1fr; } }
+/* React: active nav link and hero stickers */
+nav .links a.active { background: var(--card); }
+.rs { position: absolute; width: 78px; height: auto; pointer-events: none; z-index: 2; filter: drop-shadow(2px 2px 0 var(--line)); }
+.rs-a { top: 56px; left: 22px; transform: rotate(-8deg); }
+.rs-b { top: 56px; right: 22px; transform: rotate(8deg); }
+.rs-c { bottom: 18px; left: 22px; transform: rotate(6deg); }
+.rs-d { bottom: 18px; right: 22px; transform: rotate(-6deg); }
+@media (max-width: 1000px) { .rs { display: none; } }

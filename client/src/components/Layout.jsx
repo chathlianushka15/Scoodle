@@ -8,9 +8,15 @@ export default function Layout() {
       <header>
         <div className="container">
           <nav>
-            <Link className="logo" to="/">scoodle</Link>
+            <Link className="logo" to="/">
+              <span className="sticker">
+                <img src="/stickers/logo.png" width="38" height="38" alt=""
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+              </span>
+              <span>scoodle</span>
+            </Link>
             <div className="links">
-              <NavLink to="/">Explore</NavLink>
+              <NavLink to="/" end>Explore</NavLink>
               {user && <NavLink to="/tracker">My Tracker</NavLink>}
               {user ? (
                 <>
