@@ -13,7 +13,8 @@
     "enrich": "node scripts/enrich-images.js",
     "fetch:contests": "node scripts/fetch-contests.js",
     "fetch:od": "node scripts/fetch-od.js",
-    "migrate": "node scripts/migrate.js"
+    "migrate": "node scripts/migrate.js",
+    "build": "npm --prefix client ci && npm --prefix client run build"
   },
   "keywords": [],
   "author": "",
