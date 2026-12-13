@@ -1,2 +1,0 @@
-{"level":"error","message":"Database connection failed querySrv ENOTFOUND _mongodb._tcp.YOUR-CLUSTER.mongodb.net","timestamp":"2026-12-12T08:10:10.831Z"}
-{"level":"error","message":"Database connection failed querySrv ENOTFOUND _mongodb._tcp.YOUR-CLUSTER.mongodb.net","timestamp":"2026-12-12T08:11:25.199Z"}
