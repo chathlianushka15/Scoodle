@@ -1,243 +1,418 @@
 <div align="center">
 
-# 🎒 Scoodle
+<img src="docs/banner.svg" alt="Scoodle: every opportunity, one place" width="100%" />
 
-### Every opportunity. One place.
+<br />
 
-Hackathons · Competitions · Conferences · Scholarships · Webinars · Funding
+**A full-stack platform that gathers hackathons, scholarships, conferences and contests from open sources into one feed, then helps students find, track and apply.**
 
-![Node.js](https://img.shields.io/badge/Node.js-20+-4f6339?style=for-the-badge&logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-5-c9533f?style=for-the-badge&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-4f6339?style=for-the-badge&logo=mongodb&logoColor=white)
-![React](https://img.shields.io/badge/React-19-c9533f?style=for-the-badge&logo=react&logoColor=white)
-![JWT](https://img.shields.io/badge/Auth-JWT-4f6339?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+<br />
 
-*A student opportunity discovery and application tracking platform*
-*BEE-II · CE-1 (Node and Express) and CE-2 (MongoDB, React, Full Stack)*
+[![CI](https://github.com/chathlianushka15/Scoodle/actions/workflows/ci.yml/badge.svg?branch=react-only)](https://github.com/chathlianushka15/Scoodle/actions)
+![Node](https://img.shields.io/badge/Node.js-22-4f6339?style=flat-square&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-c9533f?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-4f6339?style=flat-square&logo=mongodb&logoColor=white)
+![React](https://img.shields.io/badge/React-19-c9533f?style=flat-square&logo=react&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-cache-4f6339?style=flat-square&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-multi--stage-c9533f?style=flat-square&logo=docker&logoColor=white)
 
-[The Problem](#-the-problem) · [Features](#-features) · [Architecture](#-architecture) · [Getting Started](#-getting-started) · [API](#-api-overview) · [Team](#-team)
+### [🌐 Live demo](https://scoodle.onrender.com/) &nbsp;·&nbsp; [🧭 How it works](#-how-it-works) &nbsp;·&nbsp; [🚀 Run it locally](#-run-it-locally) &nbsp;·&nbsp; [🔌 API](#-api)
+
+<sub>The live demo runs on a free tier, so the first load can take about a minute to wake up.</sub>
 
 </div>
 
----
-
-## 🧩 The Problem
-
-Opportunities for students are scattered across dozens of websites, newsletters and college groups. Many are never listed on the big platforms, and students miss deadlines because nothing reminds them or tracks what they applied to.
-
-## 💡 The Solution
-
-Scoodle brings it together in one place:
-
-| | |
-|---|---|
-| 🔄 **Aggregation** | A pipeline pulls from open APIs and feeds, converts everything to one format and removes duplicates |
-| 👥 **Community** | Students submit what no API covers, and an admin approves it before it goes live |
-| 🎯 **Smart discovery** | Search, filters, category pages and a *For You* feed ranked by interests |
-| 📌 **Tracking** | Saved, applied, shortlisted and rejected, with a days-left countdown |
-| 📝 **Apply on Scoodle** | Listings hosted on Scoodle carry their own application form |
+<br />
 
 ---
+
+## 💭 Why Scoodle exists
+
+A student looking for opportunities today checks Unstop, MyGov, LinkedIn, a handful of newsletters and college groups, and still misses things. Many listings (a company-sponsored conference, a small fellowship) never reach the big platforms, and nothing remembers which deadline is next.
+
+**Scoodle puts it in one place:**
+
+| 🔄 Gather | 🎯 Discover | 📌 Track | 📝 Apply |
+|---|---|---|---|
+| Pulls from open APIs and feeds, converts everything to one format and removes duplicates | Search, filters, category pages and a *For You* feed ranked by your interests | Saved, applied, shortlisted, rejected, with a days-left countdown | Hosted listings carry their own application form, answered right on the page |
+
+<br />
+
+## 📸 A look inside
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/home.png" alt="Home" /><br /><sub><b>Home</b>: live counter strip, filters, closing this week</sub></td>
+    <td width="50%"><img src="docs/detail.png" alt="Detail page" /><br /><sub><b>Detail</b>: eligibility, source credit, apply form</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/tracker.png" alt="Tracker" /><br /><sub><b>Tracker</b>: status, deadlines, notes in one place</sub></td>
+    <td width="50%"><img src="docs/register.png" alt="Register" /><br /><sub><b>Sign-up</b>: live password strength meter and profile</sub></td>
+  </tr>
+</table>
+
+<br />
 
 ## ✨ Features
 
-| 🌐 Everyone | 🎓 Students | 🛠️ Admins |
-|---|---|---|
-| Browse, search, sort and paginate | Signup with a live password strength meter | Approve or reject submissions |
-| Filter by type, cost, mode, selection | Profile questions: stream, year, country | Run data aggregation in one click |
-| Category pages and a closing-this-week strip | Personalised For You feed | Stats dashboard |
-| Detail page with eligibility and source credit | Application tracker with CRUD | Upload posters, attach forms |
-| Live counter strip on the home page | Apply through on-site forms | View form responses |
+<table>
+<tr>
+<td valign="top" width="33%">
 
-## 📸 Screenshots
+**🌐 Everyone**
+- Browse, search, sort, paginate
+- Filter by type, cost, mode, selection
+- Category pages for 7 types
+- *Closing this week* strip
+- Detail page with source credit
+- Live stats on the home page
 
-| Home | Detail page |
-|---|---|
-| ![Home](docs/home.png) | ![Detail](docs/detail.png) |
+</td>
+<td valign="top" width="33%">
 
-| Tracker | React app |
-|---|---|
-| ![Tracker](docs/tracker.png) | ![React](docs/react.png) |
+**🎓 Students**
+- Strong-password sign-up with live meter
+- Profile: stream, year, country
+- Interests that rank the *For You* feed
+- Application tracker with full CRUD
+- Apply through on-site forms
+- Submit opportunities for review
 
----
+</td>
+<td valign="top" width="33%">
 
-## 🏗️ Architecture
+**🛠️ Admins**
+- Approve or reject submissions
+- Stats dashboard
+- One-click data aggregation
+- Attach application forms
+- Upload posters
+- View form responses
+
+</td>
+</tr>
+</table>
+
+<br />
+
+## 🧭 How it works
+
+### Architecture
 
 ```mermaid
 flowchart LR
-    A[Browser] -->|Axios / Fetch| B[Express API]
-    B --> C[Middleware: logger, JWT, roles, Multer]
-    C --> D[Routes]
-    D --> E[Mongoose models]
-    E --> F[(MongoDB Atlas)]
-    G[Open APIs and feeds] --> H[Fetch scripts]
-    H --> I[JSON files]
-    I -->|npm run migrate| F
+    subgraph Client
+      A[React app<br/>Router · Context · Axios]
+    end
+    subgraph Server["Express API"]
+      B[Middleware<br/>Morgan · CORS · JWT · Multer]
+      C[Routes]
+      D[Mongoose models]
+    end
+    A -->|REST + JWT| B --> C --> D
+    C <-->|cache-aside| R[(Redis)]
+    D --> M[(MongoDB Atlas)]
+    S[Open APIs and feeds] --> F[Fetch scripts] --> J[normalise + deduplicate] --> M
 ```
 
-**Request flow:** browser → React or Fetch → Express middleware chain → route → Mongoose model → Atlas → JSON response.
+### Caching: cache-aside with invalidation
 
-## 🧰 Tech Stack
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant E as Express
+    participant R as Redis
+    participant M as MongoDB
+    B->>E: GET /api/opportunities?type=hackathon
+    E->>R: look up cache key
+    alt HIT
+        R-->>E: cached JSON
+        E-->>B: 200 · X-Cache: HIT
+    else MISS
+        R-->>E: nothing
+        E->>M: query
+        M-->>E: documents
+        E->>R: store with TTL
+        E-->>B: 200 · X-Cache: MISS
+    end
+    Note over E,R: Any create, approve, edit or delete clears the cache
+```
 
-| Layer | Technology |
-|---|---|
-| Server | Node.js, Express 5 |
-| Database | MongoDB Atlas, Mongoose |
-| Authentication | JWT, bcryptjs, role-based access |
-| Uploads | Multer |
-| Classic frontend | HTML, CSS, JavaScript, Fetch API |
-| React frontend | React 19, Vite, React Router, Axios, Context API |
-| Tools | Postman, ESLint, nodemon, Git and GitHub |
+### Data model
 
-## 📡 Data Sources
+```mermaid
+erDiagram
+    USER ||--o{ APPLICATION : tracks
+    USER ||--o{ RESPONSE : submits
+    OPPORTUNITY ||--o{ APPLICATION : "saved as"
+    OPPORTUNITY ||--o{ RESPONSE : receives
+    USER {
+        number id
+        string email
+        string role
+        array interests
+        object profile "embedded"
+    }
+    OPPORTUNITY {
+        number id
+        string type
+        string status
+        string source
+        object form "embedded questions"
+    }
+    APPLICATION {
+        number userId
+        number opportunityId
+        string status
+    }
+    RESPONSE {
+        number userId
+        number opportunityId
+        object answers
+    }
+```
 
-| Source | Provides | Access |
+*Referencing* links users, opportunities, applications and responses by id and joins them with `populate`. *Embedding* keeps a profile inside each user and an application form inside each opportunity, because they are always read together.
+
+### Delivery pipeline
+
+```mermaid
+flowchart LR
+    P[git push] --> G[GitHub Actions]
+    G --> L[Lint API]
+    G --> B[Build React]
+    L --> D[Build Docker image]
+    D --> R[Render builds the same Dockerfile and deploys]
+```
+
+<br />
+
+## 📡 Where the data comes from
+
+Real listings, credited on every page, linking to the official source.
+
+| Source | Gives | Access |
 |---|---|---|
-| confs.tech | Tech conferences | Open GitHub dataset |
-| GitNation | Tech conferences | Public API |
-| Hack Club | Hackathons and programs | Public API |
-| CTFtime | Cybersecurity competitions | Public API |
-| Codeforces | Coding contests | Public API |
-| Opportunity Desk | Scholarships, fellowships, contests | Public WordPress feed |
-| Curated and community entries | Government, funding and more | Sample data and submissions |
+| **confs.tech** | Tech conferences | Open GitHub dataset |
+| **GitNation** | Tech conferences | Public API |
+| **Hack Club** | Hackathons and programs | Public API |
+| **CTFtime** | Cybersecurity competitions | Public API |
+| **Codeforces** | Coding contests | Public API |
+| **Opportunity Desk** | Scholarships, fellowships, contests | Public WordPress feed |
+| **Community and curated** | Government, funding and more | Student submissions, reviewed by an admin, plus sample data |
 
-> **Honest notes:** every listing credits its source and links to the official page. Curated entries are **sample data** for demonstration. There is no free public API for LinkedIn, Unstop or MyGov listings, so Scoodle makes no claim of integration with them. Always confirm dates, prices and eligibility on the official website.
+> **Honest notes.** The curated entries are **sample data for demonstration**, not verified official listings. There is no free public API for LinkedIn, Unstop or MyGov, so Scoodle makes no claim of integrating with them. Always confirm dates, prices and eligibility on the official site.
 
----
+<br />
 
-## 🚀 Getting Started
+## 🧰 Tech stack
 
-**You need:** Node.js 20 or newer and a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster.
+| | |
+|---|---|
+| **Frontend** | React 19, Vite, React Router, Axios, Context API with `useReducer`, custom hooks |
+| **Backend** | Node.js 22, Express 5, JWT, bcryptjs, Multer |
+| **Data** | MongoDB Atlas, Mongoose (validation, middleware, virtuals, statics, indexes, aggregation) |
+| **Performance** | Redis cache-aside with TTL and invalidation |
+| **Observability** | Winston structured JSON logs, Morgan request logs |
+| **DevOps** | Docker multi-stage build, Docker Compose, GitHub Actions CI, Render |
+| **Quality** | ESLint, Postman collection, input validation and sanitisation |
+
+<br />
+
+## 🔐 Engineering highlights
+
+<details>
+<summary><b>Security</b></summary>
+
+- Passwords hashed with bcrypt in a Mongoose `pre('save')` hook, and excluded from queries by default
+- Password strength shown live in the browser **and enforced again on the server**
+- JWT auth with `authenticate` and `requireAdmin` middleware (401 for not logged in, 403 for not allowed)
+- Application answers re-validated on the server (required fields, dropdown options)
+- User text sanitised on the way in and escaped on the way out
+- Secrets live in `.env` and in the host's dashboard, never in the repo or the image
+
+</details>
+
+<details>
+<summary><b>Performance</b></summary>
+
+- Cache-aside on the heaviest read endpoints, with `X-Cache: HIT / MISS / BYPASS` response headers
+- The cache is optional: if Redis is down, the app falls back to MongoDB
+- Compound and text indexes on opportunities, a unique compound index on user and opportunity
+- Aggregation pipelines for the *For You* ranking and for admin statistics
+
+</details>
+
+<details>
+<summary><b>Reliability</b></summary>
+
+- Every API call is logged with method, URL, status and time, as structured JSON
+- Client mistakes (4xx) log as warnings, server faults (5xx) as errors with the stack trace
+- A custom `AppError` class and one central error handler
+- Each fetch script isolates failures per source, so one broken source never stops the others
+
+</details>
+
+<br />
+
+## 🚀 Run it locally
+
+**You need:** Node.js 20 or newer and a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster. Redis is optional.
 
 ```bash
-# 1. Clone and install
 git clone https://github.com/chathlianushka15/Scoodle.git
 cd Scoodle
 npm install
+cp .env.example .env            # Windows: copy .env.example .env, then fill it in
 
-# 2. Configure
-cp .env.example .env          # on Windows: copy .env.example .env
-# then fill in .env
-
-# 3. Load data into MongoDB
-npm run fetch:confs
-npm run fetch:live
-npm run fetch:contests
-npm run fetch:od
+# load real data into MongoDB
+npm run fetch:confs && npm run fetch:live && npm run fetch:contests && npm run fetch:od
 npm run migrate
 
-# 4. Start the API and classic site  ->  http://localhost:3000
-npm run dev
+npm run dev                     # API on http://localhost:3000
 
-# 5. Start the React app (new terminal)  ->  http://localhost:5173
-cd client
-npm install
-npm run dev
+# in a second terminal
+cd client && npm install && npm run dev      # React on http://localhost:5173
 ```
 
-**Environment variables**
+To serve the finished React build from the API on a single port, run `npm run build`, then `npm run dev`.
 
-| Name | Meaning |
+| Variable | Meaning |
 |---|---|
 | `PORT` | Server port, default 3000 |
 | `JWT_SECRET` | Long random string used to sign tokens |
 | `MONGO_URI` | MongoDB Atlas connection string |
+| `REDIS_URL` | Optional. Without it the cache is bypassed |
 
-**Becoming an admin:** accounts start as students. In Atlas open *Browse Collections*, then `users`, set `role` to `admin`, and log in again.
+**Becoming an admin:** accounts start as students. In Atlas, open *Browse Collections*, then `users`, set `role` to `admin`, and log in again.
 
-## 🧪 Scripts
+<details>
+<summary><b>npm scripts</b></summary>
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Start the server with nodemon |
-| `npm run lint` | Run ESLint |
-| `npm run migrate` | Copy the JSON data into MongoDB (safe to repeat) |
+| `npm run dev` | API with nodemon |
+| `npm run build` | Build the React client |
+| `npm run lint` | ESLint |
+| `npm run migrate` | Copy fetched JSON into MongoDB (safe to repeat) |
 | `npm run fetch:confs` | Conferences from confs.tech |
 | `npm run fetch:live` | GitNation and Hack Club |
 | `npm run fetch:contests` | CTFtime and Codeforces |
 | `npm run fetch:od` | Opportunity Desk |
-| `npm run enrich` | Add preview images from each listing's website |
+| `npm run enrich` | Preview images from each listing's site |
 
-After any fetch script, run `npm run migrate` to copy the new data into MongoDB.
+</details>
 
-## 📂 Project Structure
+<br />
 
-```
-scoodle/
-├── server.js          Express app, middleware, DB connection
-├── models/            User, Opportunity, Application, Response
-├── routes/            auth, opportunities, applications, feed, responses, admin, stats
-├── middleware/        auth (JWT, roles), upload (Multer), errorHandler
-├── utils/             connect, AppError, logger, db, meta
-├── scripts/           fetchers, migrate, add-forms, ingest
-├── public/            classic frontend (HTML, CSS, JS)
-├── client/            React frontend (Vite)
-│   └── src/           components, context, hooks, pages
-├── data/              JSON used by fetch scripts and migration
-└── uploads/           uploaded posters
-```
+## 🔌 API
 
-## 🔌 API Overview
+<details>
+<summary><b>Endpoints</b></summary>
 
 | Method | Route | Access | Purpose |
 |---|---|---|---|
-| POST | `/api/auth/register` | Public | Create an account (strong password enforced) |
-| POST | `/api/auth/login` | Public | Log in and receive a JWT |
+| POST | `/api/auth/register` | Public | Create an account (strong password and profile) |
+| POST | `/api/auth/login` | Public | Log in, returns a JWT |
 | GET | `/api/auth/me` | Student | Current profile |
-| GET | `/api/opportunities` | Public | Search, filter, sort, paginate |
-| GET | `/api/opportunities/closing-soon` | Public | Deadlines within 7 days |
+| GET | `/api/opportunities` | Public | Search, filter, sort, paginate (cached) |
+| GET | `/api/opportunities/closing-soon` | Public | Deadlines within 7 days (cached) |
 | GET | `/api/opportunities/:id` | Public | One opportunity |
-| POST | `/api/opportunities` | Student | Submit (pending until approved) |
+| POST | `/api/opportunities` | Student | Submit, pending until approved |
 | PATCH | `/api/opportunities/:id/approve` | Admin | Approve a submission |
 | PATCH | `/api/opportunities/:id/form` | Admin | Attach an application form |
-| POST | `/api/opportunities/:id/poster` | Admin | Upload a poster with Multer |
+| POST | `/api/opportunities/:id/poster` | Admin | Upload a poster |
 | DELETE | `/api/opportunities/:id` | Admin | Delete |
-| GET | `/api/feed` | Public | For You feed, ranked when logged in |
+| GET | `/api/feed` | Public | *For You* feed, ranked when logged in |
+| GET | `/api/feed/tags` | Public | All tags (cached) |
 | PUT | `/api/feed/interests` | Student | Save interests |
-| POST, GET, PATCH, DELETE | `/api/applications` | Student | Tracker CRUD |
+| GET, POST, PATCH, DELETE | `/api/applications` | Student | Tracker CRUD |
 | POST | `/api/responses` | Student | Submit an application form |
-| GET | `/api/responses/opportunity/:id` | Admin | View form responses |
-| GET | `/api/stats` | Public | Home page counter strip |
-| GET, POST | `/api/admin/stats`, `/api/admin/ingest` | Admin | Dashboard and aggregation |
+| GET | `/api/responses/opportunity/:id` | Admin | Read responses |
+| GET | `/api/stats` | Public | Home page numbers (cached) |
+| GET | `/api/admin/stats` | Admin | Dashboard numbers |
+| POST | `/api/admin/ingest` | Admin | Run aggregation |
 
-## 🔐 Security
+</details>
 
-- Passwords hashed with bcrypt inside a Mongoose `pre('save')` hook, and hidden from queries by default
-- Password strength shown live in the browser and **enforced again on the server**
-- JWT authentication with `authenticate` and `requireAdmin` middleware for role-based access
-- Validation in Mongoose schemas and routes, `<` and `>` stripped from user text, output escaped in the frontend
-- Secrets live in `.env`, which is git-ignored
+<br />
 
-## 📚 Syllabus Coverage
+## 📂 Project structure
 
-| Topic | Where to look |
+```
+scoodle/
+├── server.js            Express app: middleware, routes, serves the React build
+├── models/              User · Opportunity · Application · Response
+├── routes/              auth · opportunities · applications · feed · responses · admin · stats
+├── middleware/          JWT and roles · Multer upload · error handler
+├── utils/               connect · AppError · logger · cache · meta · db
+├── scripts/             data fetchers · migrate · ingest
+├── client/src/          components · context · hooks · pages
+├── Dockerfile           multi-stage build
+├── docker-compose.yml   API + Redis
+└── .github/workflows/   CI pipeline
+```
+
+<br />
+
+## 📚 Syllabus map
+
+<details>
+<summary><b>Where each topic lives in the code</b></summary>
+
+| Topic | Where |
 |---|---|
-| Node core modules, async/await, fetch | `utils/db.js`, `scripts/*` |
-| Express routing, middleware, params, query | `routes/*`, `middleware/*` |
+| Node core modules, async/await, fetch | `utils/`, `scripts/` |
+| Express routing, middleware, params, query | `routes/`, `middleware/` |
 | JWT, hashing, protected and role-based routes | `routes/auth.js`, `middleware/auth.js` |
 | File upload | `middleware/upload.js` |
-| Schemas, validation, middleware, virtuals, statics | `models/*` |
-| Referencing vs embedding, populate | `Application` and `Response` (populate), `User.profile` and `Opportunity.form` (embedded) |
-| Aggregation and indexing | `routes/feed.js`, `routes/admin.js`, `models/Opportunity.js` |
-| Custom errors and error handling | `utils/AppError.js`, `middleware/errorHandler.js` |
-| React components, props, hooks, Context, custom hooks | `client/src` |
+| Mongoose schemas, validation, middleware, virtuals, statics | `models/` |
+| Referencing vs embedding, populate | `Application`, `Response` · `User.profile`, `Opportunity.form` |
+| Aggregation, indexing, compound indexes | `routes/feed.js`, `routes/admin.js`, `models/Opportunity.js` |
+| Custom errors | `utils/AppError.js`, `middleware/errorHandler.js` |
+| React components, props, hooks, Context, custom hooks | `client/src/` |
 | React Router, route params, protected routes | `client/src/App.jsx` |
-| Axios, proxy, CORS, auth flow | `client/src/api.js`, `client/vite.config.js` |
+| Axios, proxy, CORS, auth flow, forms, pagination | `client/src/api.js`, `client/vite.config.js`, `pages/` |
+| Winston, Morgan, structured logging | `utils/logger.js` |
+| Caching, Redis, cache strategies | `utils/cache.js` |
+| Docker, Compose, CI/CD, deployment | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` |
 
-## 🚧 Limitations and Future Scope
+</details>
 
-- The React app covers Explore, Detail, Login and Tracker. Signup, apply forms, Submit, Interests and Admin remain in the classic frontend, and moving them is a page-by-page job
+<br />
+
+## 🧭 Limitations and roadmap
+
+Honest about where it stands:
+
 - Several live sources are tech-focused, because no free public API exists for general competitions or government schemes
-- Planned: scheduled automatic syncing, email and WhatsApp deadline reminders, AI recommendations, cloud image storage and deployment
+- Fetch scripts write JSON that is then copied into MongoDB, and uploaded posters live on the server's disk
+- The free hosting tier sleeps when idle and resets its filesystem on redeploy
 
----
+What comes next:
+
+- [x] Real data from open APIs, deduplicated and credited
+- [x] React frontend with auth context and protected routes
+- [x] Redis caching, structured logging, Docker and CI
+- [ ] Fetch scripts write directly to MongoDB, on a schedule
+- [ ] Cloud storage for posters
+- [ ] Email or WhatsApp deadline reminders
+- [ ] AI-assisted recommendations
+- [ ] Browser extension: save an opportunity from any page
+
+<br />
+
 
 ## 🙏 Credits
 
-Data from confs.tech, GitNation, Hack Club, CTFtime, Codeforces and Opportunity Desk. All listings belong to their respective organisers and link back to the official page.
+Listings come from confs.tech, GitNation, Hack Club, CTFtime, Codeforces and Opportunity Desk. Everything belongs to its respective organisers and links back to the official page.
 
 <div align="center">
 
-Made with ☕ by the Scoodle team
+<br />
+
+**Discover everything. Track everything. Miss nothing.**
+
+<sub>Built with ☕ and a lot of stickers for BEE-II · Back End Engineering</sub>
 
 </div>

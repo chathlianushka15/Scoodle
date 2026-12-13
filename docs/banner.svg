@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Scoodle: every opportunity, one place">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#4f6339" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" fill="#fbf5e3"/>
+  <rect width="1200" height="320" fill="url(#grid)"/>
+
+  <!-- window shadow and frame -->
+  <rect x="74" y="44" width="1070" height="236" rx="22" fill="#4f6339"/>
+  <rect x="64" y="34" width="1070" height="236" rx="22" fill="#fffdf6" stroke="#4f6339" stroke-width="4"/>
+
+  <!-- title bar -->
+  <path d="M64 56a22 22 0 0 1 22-22h1026a22 22 0 0 1 22 22v34H64z" fill="#dfe9cc" stroke="#4f6339" stroke-width="4"/>
+  <circle cx="98" cy="62" r="7" fill="#c9533f" stroke="#4f6339" stroke-width="2"/>
+  <circle cx="122" cy="62" r="7" fill="#f3e9b5" stroke="#4f6339" stroke-width="2"/>
+  <circle cx="146" cy="62" r="7" fill="#a9c28a" stroke="#4f6339" stroke-width="2"/>
+  <text x="178" y="67" font-family="Trebuchet MS, Verdana, sans-serif" font-size="15" letter-spacing="1.5" fill="#4f6339">scoodle.com/explore</text>
+
+  <!-- wordmark -->
+  <text x="600" y="176" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" font-size="86" font-weight="700" fill="#4f6339">scoodle</text>
+  <text x="600" y="224" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" font-size="26" fill="#c9533f" font-weight="700">Every opportunity. One place.</text>
+  <text x="600" y="254" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" font-size="16" fill="#7d8a68" letter-spacing="2">HACKATHONS · SCHOLARSHIPS · CONFERENCES · CONTESTS · FUNDING</text>
+
+  <!-- sparkles, mirrored -->
+  <g transform="translate(190 150) rotate(-12)">
+    <path d="M0 -34L9 -9L34 0L9 9L0 34L-9 9L-34 0L-9 -9Z" fill="#f3e9b5" stroke="#4f6339" stroke-width="3" stroke-linejoin="round"/>
+    <circle r="5" fill="#c9533f"/>
+  </g>
+  <g transform="translate(1010 150) rotate(12)">
+    <path d="M0 -34L9 -9L34 0L9 9L0 34L-9 9L-34 0L-9 -9Z" fill="#f3e9b5" stroke="#4f6339" stroke-width="3" stroke-linejoin="round"/>
+    <circle r="5" fill="#c9533f"/>
+  </g>
+</svg>
