@@ -1,0 +1,243 @@
+{"level":"error","message":"Database connection failed querySrv ENOTFOUND _mongodb._tcp.YOUR-CLUSTER.mongodb.net","timestamp":"2026-12-12T08:10:10.831Z"}
+{"level":"error","message":"Database connection failed querySrv ENOTFOUND _mongodb._tcp.YOUR-CLUSTER.mongodb.net","timestamp":"2026-12-12T08:11:25.199Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000","timestamp":"2026-12-12T08:12:54.219Z"}
+{"level":"http","message":"GET /api/stats 200 107 - 503.439 ms","timestamp":"2026-12-12T08:15:07.106Z"}
+{"level":"warn","message":"Invalid id","method":"GET","status":400,"timestamp":"2026-12-12T08:15:27.155Z","url":"/api/opportunities/abc"}
+{"level":"http","message":"GET /api/opportunities/abc 400 22 - 21.167 ms","timestamp":"2026-12-12T08:15:27.168Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000","timestamp":"2026-12-12T08:16:36.199Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000","timestamp":"2026-12-12T08:24:44.464Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 - - - - ms","timestamp":"2026-12-12T08:24:51.362Z"}
+{"level":"http","message":"GET /api/stats - - - - ms","timestamp":"2026-12-12T08:24:51.401Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon - - - - ms","timestamp":"2026-12-12T08:24:51.404Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 200 21441 - 90.639 ms","timestamp":"2026-12-12T08:24:51.551Z"}
+{"level":"http","message":"GET /api/stats 200 107 - 133.249 ms","timestamp":"2026-12-12T08:24:51.594Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 200 8291 - 132.738 ms","timestamp":"2026-12-12T08:24:51.598Z"}
+{"level":"http","message":"GET /api/stats 304 - - 97.736 ms","timestamp":"2026-12-12T08:24:55.724Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 349.392 ms","timestamp":"2026-12-12T08:24:55.980Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 350.223 ms","timestamp":"2026-12-12T08:24:55.985Z"}
+{"level":"http","message":"POST /api/auth/login 200 279 - 282.628 ms","timestamp":"2026-12-12T08:25:00.861Z"}
+{"level":"http","message":"GET /api/stats 304 - - 202.886 ms","timestamp":"2026-12-12T08:25:01.377Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 160.973 ms","timestamp":"2026-12-12T08:25:01.397Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 187.036 ms","timestamp":"2026-12-12T08:25:01.425Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000","timestamp":"2026-12-12T08:26:37.950Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000","timestamp":"2026-12-12T08:26:51.680Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000","timestamp":"2026-12-12T08:26:58.437Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-12T08:35:28.240Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000","timestamp":"2026-12-12T08:35:28.617Z"}
+{"level":"http","message":"GET /api/stats 200 107 - 804.846 ms","timestamp":"2026-12-12T08:36:40.735Z"}
+{"level":"http","message":"GET /api/stats 200 107 - 58.470 ms","timestamp":"2026-12-12T08:36:47.007Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-12T08:41:53.865Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000","timestamp":"2026-12-12T08:41:54.286Z"}
+{"level":"warn","message":"Redis problem: read ECONNRESET","timestamp":"2026-12-12T09:35:10.991Z"}
+{"level":"warn","message":"Redis problem: getaddrinfo ENOTFOUND hyperpure-guitar-festive-68837.db.redis.io","timestamp":"2026-12-12T09:35:11.520Z"}
+{"level":"warn","message":"Redis problem: getaddrinfo ENOTFOUND hyperpure-guitar-festive-68837.db.redis.io","timestamp":"2026-12-12T09:35:12.037Z"}
+{"level":"warn","message":"Redis problem: getaddrinfo ENOTFOUND hyperpure-guitar-festive-68837.db.redis.io","timestamp":"2026-12-12T09:35:12.568Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 200 21441 - 539.243 ms","timestamp":"2026-12-12T13:07:06.677Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 656.068 ms","timestamp":"2026-12-12T13:07:06.783Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 69.369 ms","timestamp":"2026-12-12T13:07:06.954Z"}
+{"level":"http","message":"GET /api/stats 200 107 - 866.153 ms","timestamp":"2026-12-12T13:07:06.961Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 114.907 ms","timestamp":"2026-12-12T13:07:07.024Z"}
+{"level":"http","message":"GET /api/stats 304 - - 336.912 ms","timestamp":"2026-12-12T13:07:07.308Z"}
+{"level":"http","message":"GET /api/opportunities?page=2&limit=9 200 12025 - 106.474 ms","timestamp":"2026-12-12T13:07:16.634Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 103.178 ms","timestamp":"2026-12-12T13:07:24.356Z"}
+{"level":"http","message":"GET /api/feed 200 42764 - 142.334 ms","timestamp":"2026-12-12T13:08:02.618Z"}
+{"level":"warn","message":"Invalid email or password","method":"POST","status":401,"timestamp":"2026-12-12T13:08:44.849Z","url":"/api/auth/login"}
+{"level":"http","message":"POST /api/auth/login 401 37 - 305.685 ms","timestamp":"2026-12-12T13:08:44.854Z"}
+{"level":"warn","message":"Invalid email or password","method":"POST","status":401,"timestamp":"2026-12-12T13:08:51.493Z","url":"/api/auth/login"}
+{"level":"http","message":"POST /api/auth/login 401 37 - 247.987 ms","timestamp":"2026-12-12T13:08:51.497Z"}
+{"level":"http","message":"POST /api/auth/login 200 274 - 246.276 ms","timestamp":"2026-12-12T13:09:16.676Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 141.701 ms","timestamp":"2026-12-12T13:09:16.993Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 110.873 ms","timestamp":"2026-12-12T13:09:17.184Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 478.715 ms","timestamp":"2026-12-12T13:09:17.384Z"}
+{"level":"http","message":"GET /api/stats 304 - - 530.115 ms","timestamp":"2026-12-12T13:09:17.414Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 74.421 ms","timestamp":"2026-12-12T13:09:17.467Z"}
+{"level":"http","message":"GET /api/stats 304 - - 82.152 ms","timestamp":"2026-12-12T13:09:17.504Z"}
+{"level":"http","message":"GET /api/applications/me 200 2 - 48.033 ms","timestamp":"2026-12-12T13:09:21.259Z"}
+{"level":"http","message":"GET /api/applications/me 304 - - 36.322 ms","timestamp":"2026-12-12T13:09:21.304Z"}
+{"level":"http","message":"GET /api/stats 304 - - 85.319 ms","timestamp":"2026-12-12T13:09:22.281Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 98.796 ms","timestamp":"2026-12-12T13:09:22.295Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 105.994 ms","timestamp":"2026-12-12T13:09:22.303Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 74.825 ms","timestamp":"2026-12-12T13:09:22.389Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 89.609 ms","timestamp":"2026-12-12T13:09:22.401Z"}
+{"level":"http","message":"GET /api/stats 304 - - 138.698 ms","timestamp":"2026-12-12T13:09:22.444Z"}
+{"level":"http","message":"GET /api/stats 304 - - 115.646 ms","timestamp":"2026-12-12T13:12:19.304Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 357.736 ms","timestamp":"2026-12-12T13:12:19.500Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 363.922 ms","timestamp":"2026-12-12T13:12:19.508Z"}
+{"level":"http","message":"GET /api/stats 304 - - 264.145 ms","timestamp":"2026-12-12T13:12:19.781Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 257.389 ms","timestamp":"2026-12-12T13:12:19.903Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 407.447 ms","timestamp":"2026-12-12T13:12:20.068Z"}
+{"level":"http","message":"GET /api/opportunities/1795500507045 200 1707 - 51.473 ms","timestamp":"2026-12-12T13:12:54.101Z"}
+{"level":"http","message":"GET /api/opportunities/1795500507045 304 - - 57.878 ms","timestamp":"2026-12-12T13:12:54.170Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 85.594 ms","timestamp":"2026-12-12T13:12:57.775Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 98.714 ms","timestamp":"2026-12-12T13:12:57.788Z"}
+{"level":"http","message":"GET /api/stats 304 - - 112.131 ms","timestamp":"2026-12-12T13:12:57.801Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 54.452 ms","timestamp":"2026-12-12T13:12:57.859Z"}
+{"level":"http","message":"GET /api/stats 304 - - 90.232 ms","timestamp":"2026-12-12T13:12:57.899Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 103.638 ms","timestamp":"2026-12-12T13:12:57.907Z"}
+{"level":"http","message":"GET /api/applications/me 304 - - 39.948 ms","timestamp":"2026-12-12T13:13:22.124Z"}
+{"level":"http","message":"GET /api/applications/me 304 - - 40.107 ms","timestamp":"2026-12-12T13:13:22.171Z"}
+{"level":"http","message":"GET /api/feed/tags 200 452 - 45.186 ms","timestamp":"2026-12-12T13:13:22.887Z"}
+{"level":"http","message":"GET /api/auth/me 200 106 - 52.304 ms","timestamp":"2026-12-12T13:13:22.894Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 38.788 ms","timestamp":"2026-12-12T13:13:22.939Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 45.127 ms","timestamp":"2026-12-12T13:13:22.946Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 200 11563 - 82.995 ms","timestamp":"2026-12-12T13:13:25.307Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 76.085 ms","timestamp":"2026-12-12T13:13:25.389Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 90.908 ms","timestamp":"2026-12-12T13:13:30.770Z"}
+{"level":"http","message":"GET /api/stats 304 - - 104.821 ms","timestamp":"2026-12-12T13:13:30.785Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 108.829 ms","timestamp":"2026-12-12T13:13:30.789Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 65.557 ms","timestamp":"2026-12-12T13:13:30.857Z"}
+{"level":"http","message":"GET /api/stats 304 - - 103.786 ms","timestamp":"2026-12-12T13:13:30.897Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 103.035 ms","timestamp":"2026-12-12T13:13:30.905Z"}
+{"level":"http","message":"GET /api/stats 304 - - 87.454 ms","timestamp":"2026-12-12T13:15:00.791Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 151.693 ms","timestamp":"2026-12-12T13:15:00.866Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 216.536 ms","timestamp":"2026-12-12T13:15:00.932Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 85.380 ms","timestamp":"2026-12-12T13:15:01.078Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 89.893 ms","timestamp":"2026-12-12T13:15:01.085Z"}
+{"level":"http","message":"GET /api/stats 304 - - 124.296 ms","timestamp":"2026-12-12T13:15:01.094Z"}
+{"level":"http","message":"GET /api/stats 304 - - 165.983 ms","timestamp":"2026-12-12T13:19:54.326Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 166.619 ms","timestamp":"2026-12-12T13:19:54.340Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 202.733 ms","timestamp":"2026-12-12T13:19:54.383Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 82.311 ms","timestamp":"2026-12-12T13:19:54.434Z"}
+{"level":"http","message":"GET /api/stats 304 - - 105.033 ms","timestamp":"2026-12-12T13:19:54.451Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 123.082 ms","timestamp":"2026-12-12T13:19:54.513Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 96.951 ms","timestamp":"2026-12-12T13:21:12.020Z"}
+{"level":"http","message":"GET /api/stats 304 - - 117.284 ms","timestamp":"2026-12-12T13:21:12.032Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 111.823 ms","timestamp":"2026-12-12T13:21:12.036Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 47.224 ms","timestamp":"2026-12-12T13:21:12.090Z"}
+{"level":"http","message":"GET /api/stats 304 - - 90.195 ms","timestamp":"2026-12-12T13:21:12.134Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 99.113 ms","timestamp":"2026-12-12T13:21:12.150Z"}
+{"level":"http","message":"POST /api/auth/login 200 274 - 249.695 ms","timestamp":"2026-12-12T13:21:15.766Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 133.538 ms","timestamp":"2026-12-12T13:21:15.934Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 136.161 ms","timestamp":"2026-12-12T13:21:15.936Z"}
+{"level":"http","message":"GET /api/stats 304 - - 144.696 ms","timestamp":"2026-12-12T13:21:15.944Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 51.317 ms","timestamp":"2026-12-12T13:21:15.999Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 77.541 ms","timestamp":"2026-12-12T13:21:16.026Z"}
+{"level":"http","message":"GET /api/stats 304 - - 82.245 ms","timestamp":"2026-12-12T13:21:16.034Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 79.800 ms","timestamp":"2026-12-12T13:21:18.581Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 77.944 ms","timestamp":"2026-12-12T13:21:18.679Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 38.542 ms","timestamp":"2026-12-12T13:21:19.882Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 45.496 ms","timestamp":"2026-12-12T13:21:19.892Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 36.079 ms","timestamp":"2026-12-12T13:21:19.925Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 44.082 ms","timestamp":"2026-12-12T13:21:19.944Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 39.248 ms","timestamp":"2026-12-12T13:25:50.725Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 57.751 ms","timestamp":"2026-12-12T13:25:50.746Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 39.990 ms","timestamp":"2026-12-12T13:25:50.777Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 43.112 ms","timestamp":"2026-12-12T13:25:50.812Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 105.721 ms","timestamp":"2026-12-12T13:25:52.136Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 88.667 ms","timestamp":"2026-12-12T13:25:52.275Z"}
+{"level":"http","message":"GET /api/stats 304 - - 153.335 ms","timestamp":"2026-12-12T13:25:52.947Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 188.533 ms","timestamp":"2026-12-12T13:25:52.981Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 216.545 ms","timestamp":"2026-12-12T13:25:53.003Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 117.247 ms","timestamp":"2026-12-12T13:25:53.222Z"}
+{"level":"http","message":"GET /api/stats 304 - - 236.035 ms","timestamp":"2026-12-12T13:25:53.274Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 190.707 ms","timestamp":"2026-12-12T13:25:53.293Z"}
+{"level":"http","message":"GET /api/applications/me 304 - - 43.581 ms","timestamp":"2026-12-12T13:25:53.910Z"}
+{"level":"http","message":"GET /api/applications/me 304 - - 95.383 ms","timestamp":"2026-12-12T13:25:54.016Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 81.040 ms","timestamp":"2026-12-12T13:25:57.961Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 82.548 ms","timestamp":"2026-12-12T13:25:57.964Z"}
+{"level":"http","message":"GET /api/stats 304 - - 94.875 ms","timestamp":"2026-12-12T13:25:57.976Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 83.946 ms","timestamp":"2026-12-12T13:25:58.079Z"}
+{"level":"http","message":"GET /api/stats 304 - - 122.870 ms","timestamp":"2026-12-12T13:25:58.118Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 128.929 ms","timestamp":"2026-12-12T13:25:58.122Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 74.842 ms","timestamp":"2026-12-12T13:26:23.548Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 72.775 ms","timestamp":"2026-12-12T13:26:23.627Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 35.939 ms","timestamp":"2026-12-12T13:26:24.101Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 94.930 ms","timestamp":"2026-12-12T13:26:24.165Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 143.601 ms","timestamp":"2026-12-12T13:26:24.472Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 260.401 ms","timestamp":"2026-12-12T13:26:24.599Z"}
+{"level":"http","message":"GET /api/applications/me 304 - - 39.721 ms","timestamp":"2026-12-12T13:26:25.813Z"}
+{"level":"http","message":"GET /api/applications/me 304 - - 39.377 ms","timestamp":"2026-12-12T13:26:25.859Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 34.807 ms","timestamp":"2026-12-12T13:27:45.084Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 36.953 ms","timestamp":"2026-12-12T13:27:45.086Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 35.677 ms","timestamp":"2026-12-12T13:27:45.125Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 34.435 ms","timestamp":"2026-12-12T13:27:45.127Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 37.303 ms","timestamp":"2026-12-12T13:28:34.568Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 80.084 ms","timestamp":"2026-12-12T13:28:34.619Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 56.868 ms","timestamp":"2026-12-12T13:28:34.644Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 53.028 ms","timestamp":"2026-12-12T13:28:34.730Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 37.002 ms","timestamp":"2026-12-12T13:29:15.110Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 52.682 ms","timestamp":"2026-12-12T13:29:15.127Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 34.947 ms","timestamp":"2026-12-12T13:29:15.151Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 40.061 ms","timestamp":"2026-12-12T13:29:15.177Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 402.791 ms","timestamp":"2026-12-12T13:29:16.507Z"}
+{"level":"http","message":"GET /api/stats 304 - - 425.897 ms","timestamp":"2026-12-12T13:29:16.526Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 432.584 ms","timestamp":"2026-12-12T13:29:16.533Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 84.827 ms","timestamp":"2026-12-12T13:29:16.625Z"}
+{"level":"http","message":"GET /api/stats 304 - - 165.877 ms","timestamp":"2026-12-12T13:29:16.711Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 175.859 ms","timestamp":"2026-12-12T13:29:16.719Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 80.771 ms","timestamp":"2026-12-12T13:29:16.798Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 73.439 ms","timestamp":"2026-12-12T13:29:16.878Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 34.236 ms","timestamp":"2026-12-12T13:29:18.162Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 52.204 ms","timestamp":"2026-12-12T13:29:18.181Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 36.626 ms","timestamp":"2026-12-12T13:29:18.205Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 50.895 ms","timestamp":"2026-12-12T13:29:18.238Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 75.534 ms","timestamp":"2026-12-12T13:29:19.908Z"}
+{"level":"http","message":"GET /api/stats 304 - - 87.768 ms","timestamp":"2026-12-12T13:29:19.923Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 97.049 ms","timestamp":"2026-12-12T13:29:19.929Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 61.975 ms","timestamp":"2026-12-12T13:29:19.976Z"}
+{"level":"http","message":"GET /api/stats 304 - - 92.221 ms","timestamp":"2026-12-12T13:29:20.027Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 101.673 ms","timestamp":"2026-12-12T13:29:20.069Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 40.641 ms","timestamp":"2026-12-12T13:29:56.591Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 64.047 ms","timestamp":"2026-12-12T13:29:56.615Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 37.899 ms","timestamp":"2026-12-12T13:29:56.656Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 43.833 ms","timestamp":"2026-12-12T13:29:56.715Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 77.136 ms","timestamp":"2026-12-12T13:29:58.501Z"}
+{"level":"http","message":"GET /api/stats 304 - - 121.159 ms","timestamp":"2026-12-12T13:29:58.510Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 96.573 ms","timestamp":"2026-12-12T13:29:58.523Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 80.592 ms","timestamp":"2026-12-12T13:29:58.610Z"}
+{"level":"http","message":"GET /api/stats 304 - - 123.404 ms","timestamp":"2026-12-12T13:29:58.641Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 148.850 ms","timestamp":"2026-12-12T13:29:58.685Z"}
+{"level":"http","message":"GET /api/opportunities?page=2&limit=9 304 - - 98.344 ms","timestamp":"2026-12-12T13:30:05.560Z"}
+{"level":"http","message":"GET /api/opportunities?page=3&limit=9 200 14455 - 119.436 ms","timestamp":"2026-12-12T13:30:09.925Z"}
+{"level":"http","message":"GET /api/opportunities?page=4&limit=9 200 14447 - 128.734 ms","timestamp":"2026-12-12T13:30:14.404Z"}
+{"level":"http","message":"GET /api/opportunities/1795500469802 200 1936 - 41.452 ms","timestamp":"2026-12-12T13:30:18.614Z"}
+{"level":"http","message":"GET /api/opportunities/1795500469802 304 - - 39.531 ms","timestamp":"2026-12-12T13:30:18.659Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 200 11628 - 79.873 ms","timestamp":"2026-12-12T13:30:18.768Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 79.066 ms","timestamp":"2026-12-12T13:30:18.857Z"}
+{"level":"http","message":"GET /api/opportunities/1795500469802 304 - - 392.835 ms","timestamp":"2026-12-12T13:54:48.321Z"}
+{"level":"http","message":"GET /api/opportunities/1795500469802 304 - - 50.317 ms","timestamp":"2026-12-12T13:54:48.378Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 107.245 ms","timestamp":"2026-12-12T13:54:48.516Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 99.607 ms","timestamp":"2026-12-12T13:54:48.628Z"}
+{"level":"http","message":"GET /api/opportunities/1795500469794 200 1930 - 50.898 ms","timestamp":"2026-12-12T13:54:56.765Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 105.138 ms","timestamp":"2026-12-12T13:54:56.897Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 89.605 ms","timestamp":"2026-12-12T13:54:57.008Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 113.085 ms","timestamp":"2026-12-12T13:57:36.384Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 269.535 ms","timestamp":"2026-12-12T13:57:36.661Z"}
+{"level":"http","message":"GET /api/stats 304 - - 454.119 ms","timestamp":"2026-12-12T13:57:36.727Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 468.952 ms","timestamp":"2026-12-12T13:57:36.741Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 122.828 ms","timestamp":"2026-12-12T13:57:36.889Z"}
+{"level":"http","message":"GET /api/stats 304 - - 305.243 ms","timestamp":"2026-12-12T13:57:37.058Z"}
+{"level":"http","message":"GET /api/opportunities?page=2&limit=9 304 - - 92.651 ms","timestamp":"2026-12-12T13:57:54.677Z"}
+{"level":"http","message":"GET /api/opportunities/1795500469792 200 1768 - 44.491 ms","timestamp":"2026-12-12T13:58:01.434Z"}
+{"level":"http","message":"GET /api/opportunities/1795500469792 304 - - 75.719 ms","timestamp":"2026-12-12T13:58:01.518Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 94.756 ms","timestamp":"2026-12-12T13:58:01.634Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 92.971 ms","timestamp":"2026-12-12T13:58:01.735Z"}
+{"level":"http","message":"GET /api/opportunities/1795500469794 304 - - 46.842 ms","timestamp":"2026-12-12T13:58:14.644Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 92.022 ms","timestamp":"2026-12-12T13:58:14.773Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 89.142 ms","timestamp":"2026-12-12T13:58:14.870Z"}
+{"level":"http","message":"GET /api/opportunities/1795500469803 200 1970 - 50.055 ms","timestamp":"2026-12-12T13:58:17.675Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 87.077 ms","timestamp":"2026-12-12T13:58:17.786Z"}
+{"level":"http","message":"GET /api/opportunities?type=scholarship&limit=6 304 - - 86.779 ms","timestamp":"2026-12-12T13:58:17.882Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-13T05:19:44.693Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000 (classic site)","timestamp":"2026-12-13T05:19:45.234Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-13T05:20:22.469Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000 (classic site)","timestamp":"2026-12-13T05:20:22.836Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-13T05:24:35.862Z"}
+{"level":"info","message":"Scoodle running on http://localhost:3000 (React build)","timestamp":"2026-12-13T05:24:36.341Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 172.685 ms","timestamp":"2026-12-13T05:24:48.868Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 200 20275 - 224.849 ms","timestamp":"2026-12-13T05:24:48.918Z"}
+{"level":"http","message":"GET /api/stats 200 107 - 437.549 ms","timestamp":"2026-12-13T05:24:49.128Z"}
+{"level":"http","message":"GET /api/opportunities?type=conference&page=1&limit=9 304 - - 131.240 ms","timestamp":"2026-12-13T05:24:50.755Z"}
+{"level":"http","message":"GET /api/auth/me 304 - - 52.826 ms","timestamp":"2026-12-13T05:24:51.518Z"}
+{"level":"http","message":"GET /api/feed/tags 304 - - 76.703 ms","timestamp":"2026-12-13T05:24:51.551Z"}
+{"level":"http","message":"GET /api/applications/me 200 4933 - 107.302 ms","timestamp":"2026-12-13T05:24:53.328Z"}
+{"level":"http","message":"POST /api/auth/login 200 279 - 201.077 ms","timestamp":"2026-12-13T05:25:03.545Z"}
+{"level":"http","message":"GET /api/stats 304 - - 48.286 ms","timestamp":"2026-12-13T05:25:03.607Z"}
+{"level":"http","message":"GET /api/opportunities/closing-soon 304 - - 87.019 ms","timestamp":"2026-12-13T05:25:03.647Z"}
+{"level":"http","message":"GET /api/opportunities?page=1&limit=9 304 - - 89.121 ms","timestamp":"2026-12-13T05:25:03.650Z"}
+{"level":"warn","message":"Redis problem: read ECONNRESET","timestamp":"2026-12-13T08:36:22.255Z"}
+{"level":"info","message":"Redis connected","timestamp":"2026-12-13T08:36:22.997Z"}
+{"level":"warn","message":"Redis problem: read ECONNRESET","timestamp":"2026-12-13T12:37:23.786Z"}
+{"level":"warn","message":"Redis problem: getaddrinfo ENOTFOUND hyperpure-guitar-festive-68837.db.redis.io","timestamp":"2026-12-13T12:37:24.353Z"}
+{"level":"warn","message":"Redis problem: getaddrinfo ENOTFOUND hyperpure-guitar-festive-68837.db.redis.io","timestamp":"2026-12-13T12:37:24.870Z"}
+{"level":"warn","message":"Redis problem: getaddrinfo ENOTFOUND hyperpure-guitar-festive-68837.db.redis.io","timestamp":"2026-12-13T12:37:25.382Z"}
