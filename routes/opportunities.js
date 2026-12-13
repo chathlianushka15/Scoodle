@@ -1,3 +1,4 @@
+const { cache, clearCache } = require('../utils/cache');
 const express = require('express');
 const Opportunity = require('../models/Opportunity');
 const Application = require('../models/Application');
@@ -6,12 +7,17 @@ const { authenticate, requireAdmin } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 
 const router = express.Router();
+// Invalidate the cache after every successful change to opportunities
+router.use((req, res, next) => {
+  if (req.method !== 'GET') res.on('finish', () => { if (res.statusCode < 400) clearCache(); });
+  next();
+});
 const MODES = ['online', 'offline', 'hybrid'];
 const clean = (s) => String(s ?? '').replace(/[<>]/g, '').trim();
 const escapeRx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // GET /api/opportunities  (public): filters, search, sort, pagination
-router.get('/', async (req, res) => {
+router.get('/', cache(60), async (req, res) => {
   const { type, cost, mode, selection, q, sort, page = 1, limit = 10 } = req.query;
   const filter = { status: 'approved' };
   if (type) filter.type = String(type);
@@ -42,8 +48,8 @@ router.get('/', async (req, res) => {
 });
 
 // GET /api/opportunities/closing-soon  (uses the static method on the model)
-router.get('/closing-soon', async (req, res) => {
-  res.json(await Opportunity.closingSoon());
+router.get('/closing-soon', cache(60), async (req, res) => {
+    res.json(await Opportunity.closingSoon());
 });
 
 // GET /api/opportunities/pending  (admin)

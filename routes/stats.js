@@ -1,10 +1,11 @@
+const { cache } = require('../utils/cache');
 const express = require('express');
 const Opportunity = require('../models/Opportunity');
 
 const router = express.Router();
 const LIVE = ['confs.tech', 'gitnation', 'hackclub', 'ctftime', 'codeforces', 'opportunitydesk'];
 
-router.get('/', async (req, res) => {
+router.get('/', cache(120), async (req, res) => {
   const today = new Date().toISOString().slice(0, 10);
   const open = { status: 'approved', $or: [{ deadline: null }, { deadline: { $gte: today } }] };
   const live = { ...open, source: { $in: LIVE } };

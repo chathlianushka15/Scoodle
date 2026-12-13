@@ -13,7 +13,8 @@
     "enrich": "node scripts/enrich-images.js",
     "fetch:contests": "node scripts/fetch-contests.js",
     "fetch:od": "node scripts/fetch-od.js",
-    "migrate": "node scripts/migrate.js"
+    "migrate": "node scripts/migrate.js",
+    "build": "npm --prefix client ci && npm --prefix client run build"
   },
   "keywords": [],
   "author": "",
@@ -23,9 +24,12 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
+    "ioredis": "^6.1.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.1",
-    "multer": "^2.5.0"
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "winston": "^3.19.0"
   },
   "devDependencies": {
     "eslint": "^10.13.0",

@@ -1,3 +1,4 @@
+const { clearCache } = require('../utils/cache');
 const express = require('express');
 const User = require('../models/User');
 const Opportunity = require('../models/Opportunity');
@@ -26,6 +27,7 @@ async function syncOpportunities() {
 router.post('/ingest', async (req, res) => {
   const summary = await runIngest();
   await syncOpportunities();
+  await clearCache();
   res.json({ message: 'Ingestion complete', summary });
 });
 
